@@ -15,13 +15,15 @@ import { tmpdir, userInfo } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { runDisposable, verifyOwnership, verifyHome } from "./db-guard.mjs";
 
+import { hostedTarget } from "./ci-policy.mjs";
+
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const fixture = resolve("tests/database");
 const project = "qb18" + randomBytes(6).toString("hex");
 const db = "supabase_db_" + project;
 const migration = "20261222000100_probe.sql";
 
-function replay({ socket, engine }) {
+function replay({ socket, engine, hosted = false }) {
   function safeHome() {
     verifyHome(process.env.HOME, userInfo().homedir, existsSync, (path) => {
       assert.ok(lstatSync(path).isDirectory());
@@ -31,18 +33,25 @@ function replay({ socket, engine }) {
   safeHome();
   const sock = socket.slice("unix://".length);
   assert.ok(lstatSync(sock).isSocket(), "Missing local Docker socket");
-  const profile = dirname(sock);
-  const config = readFileSync(join(profile, "colima.yaml"), "utf8");
-  for (const setting of [
-    "mounts: null",
-    "portForwarder: none",
-    "  address: false",
-    "forwardAgent: false",
-  ]) {
-    assert.ok(config.split("\n").includes(setting), "Unsafe Colima profile");
+  let master;
+  if (hosted) {
+    assert.equal(process.platform, "linux");
+    assert.equal(process.arch, "x64");
+    assert.equal(userInfo().username, "runner");
+  } else {
+    const profile = dirname(sock);
+    const config = readFileSync(join(profile, "colima.yaml"), "utf8");
+    for (const setting of [
+      "mounts: null",
+      "portForwarder: none",
+      "  address: false",
+      "forwardAgent: false",
+    ]) {
+      assert.ok(config.split("\n").includes(setting), "Unsafe Colima profile");
+    }
+    master = join(profile, "../_lima/colima-qb18/ssh.sock");
+    assert.ok(lstatSync(master).isSocket(), "Missing qb18 control socket");
   }
-  const master = join(profile, "../_lima/colima-qb18/ssh.sock");
-  assert.ok(lstatSync(master).isSocket(), "Missing qb18 control socket");
   const root = mkdtempSync(join(tmpdir(), "qb-replay-"));
   const dir = join(root, "supabase");
   const env = {
@@ -78,6 +87,7 @@ function replay({ socket, engine }) {
     return result.stdout;
   }
   function tunnel(action) {
+    if (hosted) return;
     exec(
       "ssh",
       "-F",
@@ -109,6 +119,11 @@ function replay({ socket, engine }) {
       query,
     ).trim();
   function machine() {
+    if (hosted) {
+      assert.deepEqual(hostedTarget(process.env), { socket, engine, hosted });
+      assert.equal(docker("info", "--format", "{{.ID}}"), engine);
+      return;
+    }
     assert.equal(
       docker("info", "--format", "{{.Name}} {{.ID}}"),
       "colima-qb18 " + engine,
@@ -332,4 +347,6 @@ function replay({ socket, engine }) {
     throw error;
   }
 }
-runDisposable(process.argv.slice(2), process.env, replay);
+if (process.argv.length === 3 && process.argv[2] === "--target=github-hosted")
+  replay(hostedTarget(process.env));
+else runDisposable(process.argv.slice(2), process.env, replay);
