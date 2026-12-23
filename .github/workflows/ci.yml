@@ -59,10 +59,16 @@ jobs:
       - *install
       - run: pnpm test:db-guard
       - run: bash scripts/ci-database.sh
+  probe:
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 10
+    steps:
+      - run: echo "Positive control"
   quality:
     name: Quality Gate
     if: always()
-    needs: [foundation, browser, database]
+    needs: [foundation, browser, database, probe]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
