@@ -31,7 +31,7 @@ Use the [graph](dependency-graph.md) for hard prerequisites, [allocation](requir
 | TASK-0016 | M01 | Browser test harness | Implementation | Task Complete | — | Launch a deterministic local Chromium smoke and observe failure reporting. |
 | TASK-0017 | M01 | Local database CI spike | Spike | Task Complete | SPK-06 | Prove local Docker startup in CI and refusal of a nonlocal target. |
 | TASK-0018 | M01 | Local migration harness | Implementation | Task Complete | — | Replay local migrations on synthetic data and compare regenerated types. |
-| TASK-0019 | M01 | Protected CI quality gate | Implementation | Planned | — | Demonstrate protected main, least privilege and failed, missing, skipped and cancelled upstream jobs blocking merge. |
+| TASK-0019 | M01 | Protected CI quality gate | Implementation | Task Complete | — | Demonstrate protected main, least privilege and failed, missing, skipped and cancelled upstream jobs blocking merge. |
 | TASK-0020 | M01 | Foundation exit review | Verification | Planned | — | Review pinned foundation evidence and real DB CI against Gate B. |
 | TASK-0021 | M02 | Mode composition | Implementation | Planned | — | Switch runtime and inspect selected ports without silent fallback. |
 | TASK-0022 | M02 | Router and public routes | Implementation | Planned | — | Exercise public entry, invalid mode, deep links and not-found navigation. |
