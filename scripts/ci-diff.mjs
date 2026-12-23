@@ -21,7 +21,7 @@ let file;
 let count = 0;
 for (const line of diff.split("\n")) {
   if (line.startsWith("diff --git ")) {
-    file = line.slice(11).split(" b/")[0];
+    file = line.slice("diff --git a/".length).split(" b/")[0];
     if (
       /^(scripts\/|tests\/|\.github\/|\.husky\/|AGENTS\.md|docs\/|package\.json|pnpm-|.*config\.|.*\.(spec|test)\.)/.test(
         file,
