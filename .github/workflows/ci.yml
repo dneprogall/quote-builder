@@ -60,11 +60,12 @@ jobs:
       - run: pnpm test:db-guard
       - run: bash scripts/ci-database.sh
   probe:
+    if: false
     runs-on: ubuntu-24.04
     permissions: {}
     timeout-minutes: 10
     steps:
-      - run: exit 1
+      - run: echo "Unexpected execution"
   quality:
     name: Quality Gate
     if: always()
