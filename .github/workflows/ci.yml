@@ -64,7 +64,7 @@ jobs:
     permissions: {}
     timeout-minutes: 10
     steps:
-      - run: echo "Positive control"
+      - run: exit 1
   quality:
     name: Quality Gate
     if: always()
