@@ -39,7 +39,7 @@ jobs:
       - run: pnpm test:coverage
       - run: pnpm test:coverage-controls
       - run: pnpm build
-  browser:
+  renamedbrowser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -59,17 +59,10 @@ jobs:
       - *install
       - run: pnpm test:db-guard
       - run: bash scripts/ci-database.sh
-  probe:
-    if: false
-    runs-on: ubuntu-24.04
-    permissions: {}
-    timeout-minutes: 10
-    steps:
-      - run: echo "Unexpected execution"
   quality:
     name: Quality Gate
     if: always()
-    needs: [foundation, browser, database, probe]
+    needs: [foundation, renamedbrowser, database]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
