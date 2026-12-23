@@ -1,0 +1,794 @@
+{
+  "AGENTS.md": {
+    "sha256": "f271b264ae35b8aa9ccab30435a8d16e7c10239afea8419c6ad090ff8e86f050",
+    "source": "M00-W6-preliminary.zip"
+  },
+  "README.md": {
+    "sha256": "3c098f898b7701862621c490b6cd02b95588e6be1a1db2ff80ef351cc13da566",
+    "source": "W8 assembly"
+  },
+  "docs/README.md": {
+    "sha256": "c5f77ecd18f8c0908164654849538e405a672f1a8b120357bf82b0bbefd4413a",
+    "source": "M00-W2-governance.zip"
+  },
+  "docs/architecture/application-architecture.md": {
+    "sha256": "aac7370d69fe9126acde53820ddee4ddcfe557281c1478d4ce384234975ee16d",
+    "source": "M00-W2-architecture.zip"
+  },
+  "docs/architecture/configuration.md": {
+    "sha256": "5f3bafe0dd96b55c5421a8c19665921683e17ea48fde356ba055bcae466f09c5",
+    "source": "M00-W2-architecture.zip"
+  },
+  "docs/architecture/dependency-compatibility.md": {
+    "sha256": "36bc72c35ae5676c1e71e7439f04f02d20d4519f1c95bcfb77cfaff2ab4c9d5f",
+    "source": "M00-W2-architecture.zip"
+  },
+  "docs/architecture/error-handling.md": {
+    "sha256": "e94e7c1e02dc5f6f4ef1dcbeb4331fa0d8e1313f6d4bec86b71ff085cd8b750b",
+    "source": "M00-W2-architecture.zip"
+  },
+  "docs/architecture/overview.md": {
+    "sha256": "fe0ddaa8cdae4f1cb1fefe23c9f7669d587279cbad834847e9eed07e89ecb3e2",
+    "source": "M00-W2-architecture.zip"
+  },
+  "docs/architecture/performance.md": {
+    "sha256": "0cb3dd72f1b7b27de7d0c0241f6c5071e74c0b1dac55525158f4c9a9cf8fe006",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/architecture/routing-and-navigation.md": {
+    "sha256": "37b02423620dbbb7658006c5052f5147e5c307fb28b70ac446944e0e305ffff9",
+    "source": "M00-W2-architecture.zip"
+  },
+  "docs/architecture/security.md": {
+    "sha256": "cbc4c5fa1f64f6a8dba7c795a9faf8f07b3b8330fe504ab614e414a3848af7b2",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/architecture/state-management.md": {
+    "sha256": "34e2aa5eb990a2e0757402cbd1aa53b2e99ff58450a93bd3b47cfb1fad24a650",
+    "source": "M00-W2-architecture.zip"
+  },
+  "docs/architecture/threat-model.md": {
+    "sha256": "3f555a316480c1ca8df46b2cf1725849784f47a33454ba74b9689b185b74a192",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/data/data-access-contracts.md": {
+    "sha256": "fd61e344fe124b9fc46777a62f439dde315fdf404a09e38bae453c7dbfd5e6c3",
+    "source": "M00-W2-data-integrations.zip"
+  },
+  "docs/data/data-mapping.md": {
+    "sha256": "d22cbbbd696672e703aca2dbc25cc8ce4fac647ee7e748b699dd9d8534d00b19",
+    "source": "M00-W2-data-integrations.zip"
+  },
+  "docs/data/database-functions.md": {
+    "sha256": "7e5204d6aad8a193f4c8a5701119ece76bd14e020a00e65187a477b07d8d8d2c",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/data/database-schema.md": {
+    "sha256": "5023b8f2a7815727893f5c8170de721f5077b4bbef66be54b10504fbeec9bbaa",
+    "source": "M00-W2-data-integrations.zip"
+  },
+  "docs/decisions/ADR-0001-feature-first-clean-boundaries.md": {
+    "sha256": "235958d221de245458234995913e6a5f4217fa25e160c7be663414b9b8779a25",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0002-frontend-technology-and-dependency-adoption.md": {
+    "sha256": "a3308efd6aa275ae4313fd233840c7ebf9f3f40c82beddbbebf418bee6d972d5",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0003-state-ownership-and-pessimistic-writes.md": {
+    "sha256": "940368357d127874f1c525c89fb249f4ff6949acc5062b3cb89d8885144ac7fe",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0004-managed-backend-and-owner-isolation.md": {
+    "sha256": "9628c01016024dd261203749b3efc6223a785417f1a5260ae93b432f99018a84",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0005-atomic-quote-persistence-and-concurrency.md": {
+    "sha256": "6b51d4b593dec93db559a3c749d69b21e69f57b715c71bee65d31d7aebf5c48a",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0006-exact-decimal-financial-calculations.md": {
+    "sha256": "7f5a3d802259ccb2861f466b8230636fcb9688298127fef1e8ca60c021d16403",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0007-production-and-demo-repository-parity.md": {
+    "sha256": "f72516b37ae1ce4f876bbda189b2f65b0c3004c5a88dd75b48af088573113c62",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0008-browser-local-demo-persistence.md": {
+    "sha256": "d3f361d11271effa595211f9a3478dee817ac0c9e484477dcc55b1788bee4c5f",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0009-authentication-scope-and-password-change.md": {
+    "sha256": "0a0cee1be90ddd28110e883da2b786d98d76f68b5b2e571a3bea20576377a1a8",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0010-public-exchange-rate-provider-boundary.md": {
+    "sha256": "540508f228416f46a952e67cd666389df25844c5f33971e49b2e44e80e8784ed",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0011-shared-document-model-and-client-pdf.md": {
+    "sha256": "fb04bf903f4443b755856ae7e8eb8b2f7c74e9cc8ffedd66f0eb91434943c059",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0012-shared-design-system.md": {
+    "sha256": "d7041c8e06cd8b0e41c134e1ec9759c89a07085be74c9cf7134f99822c198a10",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0013-localization-and-accessible-responsive-ui.md": {
+    "sha256": "30552024dfc582a2cb72b1f730b307545cac48c3e51f12092e7e8e835561bb17",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0014-test-first-verification-and-real-integration.md": {
+    "sha256": "9a8b92c72a550265c6d2033fc7aa2a5c4781bfdca94a54f25d714b8f3bf54e89",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0015-protected-verification-surfaces.md": {
+    "sha256": "6b55243a14f3e8d448daa128cf3801238e42fc724dec22f3fbac6a358ec9dd90",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0016-zero-cost-infrastructure.md": {
+    "sha256": "173f34a8adef5db4530a7c4fe612b169aafd22f4602ce8a47d2c449eb649dd1b",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0017-environment-and-preview-isolation.md": {
+    "sha256": "a71b0355819c5be6ad88966a517d0d968c21885ca52045f2441f39a0ca9ea027",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0018-protected-git-and-ci-workflow.md": {
+    "sha256": "ef7a1f9bfa341ffecd12a68df897986bcde30da0b94a75a6ae685e2d70e1b381",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0019-revision-bound-production-release.md": {
+    "sha256": "61361332cad1dbd8e4e7d4dad21f4b56e6a0501e9ea6db2e4e87ad1f3face213",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0020-forward-recovery-and-local-backups.md": {
+    "sha256": "eaf8b3789ee830155ed2fea1f4521cf669cb88ac1afcf11a8916cf7c57f60bd8",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0021-performance-budgets-and-lazy-loading.md": {
+    "sha256": "9e2df02a435b4f97f83a1a0042783f18991221401f379a971055a83cb820137f",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/ADR-0022-documentation-authority-and-controlled-change.md": {
+    "sha256": "490c5d293bb7e2d7f7d8af90aa97e54944f34eaca1704f448cbe65b1034e8229",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/decisions/README.md": {
+    "sha256": "9fc4a3145453a2c4f2d4b4b18294c4dded598f0b39128a82de56911a917e8293",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/deployment/backup-and-recovery.md": {
+    "sha256": "c89af36b5ded5c8ed4bac743a59a206c0385af58d7bc966d37768b291d8020a8",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/ci-cd.md": {
+    "sha256": "75befc1be7aaa9be892f2538bc2dc1a8b86f6545451a4e696fb1e13ecdd18c11",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/environment-configuration.md": {
+    "sha256": "f319a744e1abb29a41bf7fde7d7fd0c2990a7b77e98878530e754ee607638c2e",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/infrastructure.md": {
+    "sha256": "261bbaa8d88c12b61457eceb9508beb9ef2a2b6f546e2eafc72c1185dfe80c84",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/operations.md": {
+    "sha256": "80d58e7afcf19fb7a1769b961562e54247d19a73e8abdf7bdf7b7656ebb2089f",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/readiness-checklist.md": {
+    "sha256": "65b38141ed14871b5b23271543a2e7259746abf9e9bfaf7316ed6777fcd117f3",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/release-process.md": {
+    "sha256": "3d925690205cd07dfe1586041027ac6d9e2af191307be88821ab04652084dc45",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/risk-register.md": {
+    "sha256": "d4297947114de8dba533c1db8d269f740d2c9be5fb647ff10f3d36b273047311",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/rollback-process.md": {
+    "sha256": "e97cbca55d693d354c1160f0ada435a57e50917f79231ccbb266205be7fa2ef8",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/runbooks/backup-restore.md": {
+    "sha256": "a43a3e12888a2e6539d4d6bf948a815c5372d13db8e23ce821ba3cf0b6591023",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/runbooks/credential-exposure.md": {
+    "sha256": "66b8371f7846daee406e41c6b4d4e40a4d34b1ba8935e2fac9fcf09c94ecdcde",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/runbooks/deployment.md": {
+    "sha256": "b5988f8531c85e06680768b0aa492c1706e2a7d168ce6aee975c1c40808cd3c2",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/runbooks/incident-response.md": {
+    "sha256": "ed3ab59ec1001060c2c6023e01ac84064fc2c08bb0dd7545953c889d87bae4de",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/runbooks/provider-limits.md": {
+    "sha256": "ba99a6c73494530826631c6e490020109b6c87473d4f50cd734dfd3806b6dedb",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/deployment/runbooks/rollback.md": {
+    "sha256": "fb39d1abb22707f895c357d625808fbc8f0858818af7821d5c262cf6fd502b4a",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/design/accessibility.md": {
+    "sha256": "369be5f3d560898ef30db0eedde02f774a814f5ff33063de5e2e13be49d1c84e",
+    "source": "M00-W2-design.zip"
+  },
+  "docs/design/component-catalog.md": {
+    "sha256": "ec74dd1f912f568f86948b202742d10afafc4551fc3a2519735ec94b9f153955",
+    "source": "M00-W2-design.zip"
+  },
+  "docs/design/design-system.md": {
+    "sha256": "650405e8d75ed4d56d880289179307a233bc671532e9ffab1279d2f86e167908",
+    "source": "M00-W2-design.zip"
+  },
+  "docs/design/design-tokens.md": {
+    "sha256": "418938ab784e3463875f2bd38ee76a54dbe7b67903f27c131b54a1f23d869196",
+    "source": "M00-W2-design.zip"
+  },
+  "docs/design/interaction-patterns.md": {
+    "sha256": "23d3204c43a43d2fb5277a8bd9d7ac4e3d1991e7aa31e2a572a7cb98144e6ed0",
+    "source": "M00-W2-design.zip"
+  },
+  "docs/design/responsive-design.md": {
+    "sha256": "ba211c9c921bf1112a615ebf9817a67bf125c599f1db3f6e67bfa10df4754338",
+    "source": "M00-W2-design.zip"
+  },
+  "docs/design/screen-specifications.md": {
+    "sha256": "052a4dcc41a745c3c723535b6687aaa3839a8153d48d08ceabce827eb7ae3af6",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/design/visual-references.md": {
+    "sha256": "9cad4ac578730428699fff345d131bb97060a503edc62ae8b3aa394d89d636e5",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/domain/application-use-cases.md": {
+    "sha256": "993ed74e61343fca297701a1edf8f0045eb50a9424b71ec89af7cf09b7e2236f",
+    "source": "M00-W2-domain.zip"
+  },
+  "docs/domain/business-rules.md": {
+    "sha256": "c2a3217a5b1656bd4186d141e58f7e0815ce06069a7a6719e8ca95fc3cce513f",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/domain/domain-models.md": {
+    "sha256": "e91b62ae4ed392d46f78f733254fb6cec4835301b3bbc2cd304f01cebfdd5eb0",
+    "source": "M00-W2-domain.zip"
+  },
+  "docs/domain/financial-calculations.md": {
+    "sha256": "95c5aff2af31e500d0b1cb1bc2661c4c28289b727eb5924873c45a18cff25792",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W2-architecture/REVIEW.md": {
+    "sha256": "633f38efaa996033a65c157c1f824d356691badc1a1517561a24ade45a7f8f3e",
+    "source": "M00-W2-architecture.zip"
+  },
+  "docs/evidence/M00-W2-data-integrations/REVIEW.md": {
+    "sha256": "7d243a2e6bce347a43917ce49d48f1fd127e5d3aae1d4a943b8196d1739da6a8",
+    "source": "M00-W2-data-integrations.zip"
+  },
+  "docs/evidence/M00-W2-deployment/REVIEW.md": {
+    "sha256": "02421ad7b91fdbee5e905410d188249788288d0c5f0bf659b6907aff4a1b164d",
+    "source": "M00-W2-deployment.zip"
+  },
+  "docs/evidence/M00-W2-design/REVIEW.md": {
+    "sha256": "20f6ba3111b5ca851725d3e2e731cdc526b5b8864504d914bb5a9323bddd50fe",
+    "source": "M00-W2-design.zip"
+  },
+  "docs/evidence/M00-W2-domain/REVIEW.md": {
+    "sha256": "0c1673934ce63128878833219d0f0774daff25f1da7fd6eeb475cefffa240579",
+    "source": "M00-W2-domain.zip"
+  },
+  "docs/evidence/M00-W2-governance/REVIEW.md": {
+    "sha256": "fa6a09910e6736466bd4b079d7e0c67ffb7375289e260fda45407c8aac3ac105",
+    "source": "M00-W2-governance.zip"
+  },
+  "docs/evidence/M00-W2-product/REVIEW.md": {
+    "sha256": "33b39171b780ce7af0564c7a4caa6006d457cbf13c2445a48d83c8b6787d1734",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/evidence/M00-W2-testing/REVIEW.md": {
+    "sha256": "f6947796eb2aaad96d48acc8384ec15fd4c40f92a5b54a8114d84d9156038c03",
+    "source": "M00-W2-testing.zip"
+  },
+  "docs/evidence/M00-W3-adr/REVIEW.md": {
+    "sha256": "09d1a92cc2305cf806cb30c14628db0fd6217328983790309b590afaf684df49",
+    "source": "M00-W3-adr.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/ACCESSIBILITY-REVIEW.md": {
+    "sha256": "dd72443667f8921fcfbfa88abd3fb9f9ce72e616c2c53ffc383ba5400e297ec0",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/ADR-APPLICABILITY-PROPOSALS.md": {
+    "sha256": "7ba2dc8a7934c4602ef0933d49287e8fb9587c13838b0f03c6640f2fc7e0bee5",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/ADR-ASSOCIATION-AUDIT.md": {
+    "sha256": "e6f879fecefdb3262a83ecb82eeb8e544233d5271fcebafce951a463b62ca389",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/CONSISTENCY-REVIEW.md": {
+    "sha256": "e5c21abb18472597ed9452ea5610fd891fdbeb75a3e5aacee91f08fe3fa0df31",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/CONSOLIDATED-OPEN-ITEMS.md": {
+    "sha256": "eb3cca4c1afa1049451613dfe60212e71482860426a7403d9f68d6bce4ae3ce4",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/CORRECTIVE-EXIT-REVIEW.md": {
+    "sha256": "d91180a1dca618b08b7fcbfb6cfd0ace10499dabe9611743cd47aaa679f3bbc2",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/DUPLICATE-CANDIDATES.md": {
+    "sha256": "956f5846fdd2bdce57553e8a186d65ed6373e0c287df1d5dd700cd1322ae20c7",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/EXIT-REVIEW-CURRENT.md": {
+    "sha256": "1ff2538a0cd50c0eaf80b7ad7d20ae27c0381331ee28503dd75c09aab02c9f20",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/FINAL-REVIEW-READINESS.md": {
+    "sha256": "6a248ca8c6c34f3423458f366b4777b8e80e239f80e7cdd6aa81e4663acbc1a8",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/FOCUSED-SEMANTIC-RECONCILIATION.md": {
+    "sha256": "e048f9733adb09556053b021b609ec6614d425a912209bf272ee073786847243",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/HISTORICAL-OPEN-ITEMS-R21.md": {
+    "sha256": "5177d13af3a0814dda0ff9d624c725a5f3df0d64247a129f448098d3160d62da",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/ORIGINAL-SOURCE-CROSSWALK.md": {
+    "sha256": "8e51b6387b5145d3490dd3a14e74394ace5ff634f43b8b21a8ddeee140035918",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/OWNER-JOURNEY-DECISION.md": {
+    "sha256": "61f3b7785aecfec37c754b48ab7e3d532159530b2b5b4dd3e9b77ce279ec899d",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/QUEUE-LOCATOR-AUDIT.md": {
+    "sha256": "d70a62f85b931400268ba12933badef614ce41543efb2f2e01c22b0d40445715",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/R10-STRUCTURAL-RECONCILIATION.md": {
+    "sha256": "8c38d569e8466c696fe2488cad27b17544535e212c1b54dd5ef8a610f7e45772",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/R12-SPECIFICATION-RECONCILIATION.md": {
+    "sha256": "6e9f3d3f641e2f8034aa259ce4a4389280ffd2a3d44093ce20c0113144091764",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/R14-CORRECTIVE-AUDIT.md": {
+    "sha256": "1b8ebd7d80abff3c9eec0cb786d04c8cbefbeba8eeac30923833ab2d834bacd8",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/R15-SOURCE-REVIEW.md": {
+    "sha256": "47ec4e10d90f8a7324ef7198e305fcd80d61d0ccd259384dd93825d8d7f125c6",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/R16-SOURCE-GAP-REVIEW.md": {
+    "sha256": "8763e08b4b1a67643c5e4b8e943612206362458e127e619e6d1f67d002914fc2",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/R17-PRODUCT-SOURCE-REVIEW.md": {
+    "sha256": "5d42b85b709e0fee9de43321c5a9d7683399b79b07ea8282c586e6348d80cfc0",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/R18-SOURCE-REVIEW.md": {
+    "sha256": "acdf8950a6c93ebc68007f853b4018f042e88a837e9f5333403a3f34d4f612cc",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/R19-DOMAIN-SOURCE-REVIEW.md": {
+    "sha256": "3c85d08b246882ffdc80dbcacf3b0e9c97b24e8453958a7f742bfbefe76d8381",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/R20-OWNER-DECISION.md": {
+    "sha256": "eb42d95eac09cd821f6caec06e3c5e58a409b337d914a53e4161a9e0d84f6aed",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/R21-OWNER-DECISION.md": {
+    "sha256": "4e9c2489b1a86f16ed2cfced559529c2f481597a2afb70aed0d32a2298108cbf",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/REVERSE-SOURCE-INDEX.md": {
+    "sha256": "d42cda30f7221ec369a85e00b4ad0e8b0b654c2eb8d35ddfebfa82d3ec6bf373",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/REVIEW-QUEUE.md": {
+    "sha256": "7a2a1018066ddcca8a147d42e4bb382ef593bf90eafa90ac0a36ad92955957bb",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/REVIEW.md": {
+    "sha256": "57e194498a5bf0de954c2d80e6cedd2d866485b92a70bb443e3fe00c6401ff50",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/SECONDARY-SPEC-CROSSWALK.md": {
+    "sha256": "f57c08c9dfd332055e779fd09c4bdb91c18d8237c40fe612f0b846e4b7c4c412",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/SEMANTIC-TABLE-REVIEW.md": {
+    "sha256": "cee88c9ad5568044a9fd3edaffa280de9066b91b1896a7927783f9652699b582",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/SOURCE-CROSSWALK.md": {
+    "sha256": "d0d11e69b3cacd78d29635075413d5b1a1c79b15e667043ea894be6e5fdc2a1f",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/SOURCE-INDEX.md": {
+    "sha256": "73afefcd142ec67031f7f9eeeb5e7feb068fad6bd5e7f4dd4512954332d74f86",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/SOURCE-SNAPSHOT-MANIFEST.md": {
+    "sha256": "0880157139726fef4e32eb2379208d9a547892784e0593651e46a4c58d25aa46",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/SPECIFICATION-COVERAGE.md": {
+    "sha256": "8856e30a729c9b85f9cdde8800359c866b3d3d850d3538584c014ced617de854",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/TARGETED-SOURCE-CORRECTIONS.md": {
+    "sha256": "6f58a4118ca5bd141dd7fc209edd439c442a6463627e291f2a8717c0622d5ac0",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W3-source-corrections/W3-CLASSIFICATION-REVIEW.md": {
+    "sha256": "a0393ef5fd50dddfac3020fb57ca7beab3e318bbace90f3e910ec7b879d00b82",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/evidence/M00-W4-preliminary/REVIEW.md": {
+    "sha256": "92ae7e26d52a5f74780cc2c18a52f01e8703f71bb0afb38db3b406596a48eef1",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/evidence/M00-W5-preliminary/REVIEW.md": {
+    "sha256": "ef2c228baee2b5d3af2e1ea58a7eff9435d0bcd79cd9af4d44d4c34c9a58ba94",
+    "source": "M00-W5-preliminary.zip"
+  },
+  "docs/evidence/M00-W6-preliminary/REVIEW.md": {
+    "sha256": "9f1a54cda96d2cce4d38c763b47292ebce586536dce6e552abb846189f974cd8",
+    "source": "M00-W6-preliminary.zip"
+  },
+  "docs/evidence/M00-W7-preliminary/REVIEW.md": {
+    "sha256": "09d7c4e1ecacc3e390c0d202c8e8bf85476eaf09a12b12dcb29155042df8775d",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/evidence/superseded/M00-W2-data-integrations/docs/data/database-functions.md": {
+    "sha256": "131087b2a1a096d7047a68c8cd67fd8c10e592177bdd606ddbea076db64bc21e",
+    "source": "preserved earlier version"
+  },
+  "docs/evidence/superseded/M00-W2-design/docs/design/screen-specifications.md": {
+    "sha256": "823e09d05bd4abc61d3a829dafef15934d3ec83fbaeffda7ad4ca7aff49dbc16",
+    "source": "preserved earlier version"
+  },
+  "docs/evidence/superseded/M00-W2-design/docs/design/visual-references.md": {
+    "sha256": "0c7e1099fa9c9d55fe467e9c95801758f63ac945e6166133a73934417ab09b53",
+    "source": "preserved earlier version"
+  },
+  "docs/evidence/superseded/M00-W2-domain/docs/domain/business-rules.md": {
+    "sha256": "22e5c8e2e19390d4a79cbc0b837493dff7791bf551faff4b14b0e0ecc3dd8832",
+    "source": "preserved earlier version"
+  },
+  "docs/evidence/superseded/M00-W2-domain/docs/domain/financial-calculations.md": {
+    "sha256": "af93ad423e642c60ea1aa52b296e7b787421b14280f5ae672d014b4683c786ef",
+    "source": "preserved earlier version"
+  },
+  "docs/evidence/superseded/M00-W2-governance/docs/governance/open-items.md": {
+    "sha256": "3e4e25c27cff11e96f7730c72f790b9d5a56d075dc3f80ed5ef5bd101d6f3475",
+    "source": "preserved earlier version"
+  },
+  "docs/evidence/superseded/M00-W2-product/docs/product/features/dashboard.md": {
+    "sha256": "6c7624ff93588a28fe0ed88ddae33bb881a106ecb1f5680c622e3a344e3202a9",
+    "source": "preserved earlier version"
+  },
+  "docs/evidence/superseded/M00-W2-product/docs/product/user-journeys.md": {
+    "sha256": "8ce800349653a5ca31ee40608adfc75d00d553ec45b319a32a322ce2745965b7",
+    "source": "preserved earlier version"
+  },
+  "docs/evidence/superseded/M00-W2-testing/docs/testing/test-data-and-fixtures.md": {
+    "sha256": "6bfe79efc1edd11a49c25bf83f00cd069d6dfa122fa501c436636595cb773983",
+    "source": "preserved earlier version"
+  },
+  "docs/governance/assembly-review.md": {
+    "sha256": "cbbc034c0991c189813b514dc8c8cf2380c1894848d3d7d6e382101dbb1d0df0",
+    "source": "W8 assembly"
+  },
+  "docs/governance/change-control.md": {
+    "sha256": "7fe237330bad5964b87d7f7815be175f073873730ba48191ada1addde4d2394d",
+    "source": "M00-W2-governance.zip"
+  },
+  "docs/governance/consolidation-register.md": {
+    "sha256": "817db8bb824a50f6e82bae0cfe145de9a2eae50962d69999ff23369ff40b7b44",
+    "source": "consolidation-register.md"
+  },
+  "docs/governance/documentation-policy.md": {
+    "sha256": "830df6c1f65a5fc54bc9ff24dbecd3db8fc0a8de7b30281eb9d21146d09ad40e",
+    "source": "M00-W2-governance.zip"
+  },
+  "docs/governance/engineering-baseline.md": {
+    "sha256": "b1aaa723fb3dbaa409b6f18b8be6b14634b72e06732026e04850271f4fc40b63",
+    "source": "W8 assembly"
+  },
+  "docs/governance/open-items.md": {
+    "sha256": "d4b60bea3b8404913f4bf1337098139fa1057704056b9445ca33050ea7c26603",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/governance/requirements-traceability.md": {
+    "sha256": "b9642c3e5a7193561b6d3850be3bc0ada9a6610e42e94b2bdb8da581a11c218b",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/implementation/agent-context-matrix.md": {
+    "sha256": "067275d7fd65f8d44332a8775b6f4d7180e5e95aef95d943c74c8351f73b591f",
+    "source": "M00-W6-preliminary.zip"
+  },
+  "docs/implementation/agent-dry-run.md": {
+    "sha256": "1b418e53ff6db69d3b4b0aa76ba5945bea3c66621d48b201e5fd4767507534e6",
+    "source": "M00-W6-preliminary.zip"
+  },
+  "docs/implementation/dependency-graph.md": {
+    "sha256": "76e71b5b09f178e0e1066efcc7f51dd185998443c83295dae47cf78007539b68",
+    "source": "M00-W5-preliminary.zip"
+  },
+  "docs/implementation/eligibility-validation-plan.md": {
+    "sha256": "90f43a08d29da4708f20af96d6f648f2790a5fbb70cd35d97037c9c30678560f",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/local-handoff.md": {
+    "sha256": "66bf9bb7b3110fe801e096be377b3e5fa58d4dc06e25943e9a2a7e02496436b1",
+    "source": "W8 assembly"
+  },
+  "docs/implementation/m01-readiness.md": {
+    "sha256": "75da44959c93c2afc1ba570582f241ee2d01761fe2877c50d997e1c623db315a",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/implementation/milestones.md": {
+    "sha256": "26cbd9df9657161fedc7f5d4e8a6a3926ab807ef5288cf068894d18bec325cd8",
+    "source": "M00-W5-preliminary.zip"
+  },
+  "docs/implementation/requirement-allocation-review.md": {
+    "sha256": "fecefbf03d787fce4b0188b7825034ba663c939bb33dbb2c8376cb248190f7f7",
+    "source": "M00-W5-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-01.md": {
+    "sha256": "5a905665ebf15b2a9ac0230a40c0ae18bcc4e453b819d2550be2a5cf783d9c9a",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-02.md": {
+    "sha256": "092bd08cdd22f04f238a5022d0f9cb2176fb06f41a5a2e651ffe2325344e99b6",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-03.md": {
+    "sha256": "b12ac2015783dca1cd610bdf0eded9431d41fcf7a0c0619db008d5a546fc0d23",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-04.md": {
+    "sha256": "61ab9f87d9cc26899162be8fe7b6e93f6779a6b51d7eb50428a04e071cdce09f",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-05.md": {
+    "sha256": "39d338520398954c9b9b7a8996c6597c5c2b61c2b04e0dda0a8145dc9a28b622",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-06.md": {
+    "sha256": "edc8c26ba24daef48fad6f7b52f7ba535d21b648f670c371c8c85fa214562dd9",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-07.md": {
+    "sha256": "ed8ce1063e1d03364ff37802bead8463596362f292f5b33ee562b72a57e6c674",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-08.md": {
+    "sha256": "415acf31afeac8b2b1508ca6a84d58495f3d367747f90266d1f100505523f240",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-09.md": {
+    "sha256": "41dcee731e99adf44ca557b0586c6a4d5f11a61b40f8dd189646135c67cfb412",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-10.md": {
+    "sha256": "4b0ab70a43210efb621e5dcfe18bb4d691013fb8d435544091e207b897d892f6",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-11.md": {
+    "sha256": "d7e8b6f2c68bc628cfe9f64e13fcaac9d84934ef9ac4b2a1d5fe0a670d2550f5",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-12.md": {
+    "sha256": "1a500270c53ffd7b7a864ac400a12f100dfaa6c294333338da44baea2265f112",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-13.md": {
+    "sha256": "a266d8ef1b35be5130a42f1a79648d884592613c1c296334f5f218cebe7a5c13",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-14.md": {
+    "sha256": "988cdf2dc545ab1b610e4e0e3378badab13c26d00ef8fa35662a170a51cc55ee",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-15.md": {
+    "sha256": "aa8e3c9f854ab0817049d85623606248dea1566f82b2b718db6f049b25069085",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/spikes/SPK-16.md": {
+    "sha256": "aab5c5867712336e59386c7f964c60d31fdc2f7f3d75d222f708fdf962b536c5",
+    "source": "M00-W4-preliminary.zip"
+  },
+  "docs/implementation/task-index.md": {
+    "sha256": "5a9e2520567297b7925164896dbb5fd57515bb65e236ca7d93d8a8056270e84a",
+    "source": "M00-W5-preliminary.zip"
+  },
+  "docs/implementation/tasks/M01/TASK-0009.md": {
+    "sha256": "1b25dcc55bcf5b066a465a846aa7645959d77c525316b584b7b76ad54e301b0f",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/implementation/tasks/M01/TASK-0010.md": {
+    "sha256": "0362898b11ed302542ea835607f275b3677c15a82fa7b1ab0ba15f4231bc7417",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/implementation/tasks/M01/TASK-0011.md": {
+    "sha256": "93e6c268645b8d8722dca9e75feca1a940b819053d5179772e7b500f293a12b4",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/implementation/tasks/M01/TASK-0012.md": {
+    "sha256": "cfc75007c2085f72af1f3f1c2438ca0f1d427fd36fd687ccdbe5f05bfcbef33d",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/implementation/tasks/M01/TASK-0013.md": {
+    "sha256": "5ea4132ce37a6efff40c8b73347866adb1ae5411a7951d6f4d1114e1214db227",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/implementation/tasks/M01/TASK-0014.md": {
+    "sha256": "fa17ac764a23273674bd307ccc0d2f38a28d64d3bd32c568b88392b95786bc94",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/implementation/tasks/M01/TASK-0015.md": {
+    "sha256": "fb6bd483f6d4fc4fc592ac1e5f535cc48b09c0a89855fbfb9e9617b7d9d955f8",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/implementation/tasks/M01/TASK-0016.md": {
+    "sha256": "ebb184547784f09adc5831c0b93edc8a20e172e6fd22cf8faa0ff9e529f192c9",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/implementation/tasks/M01/TASK-0017.md": {
+    "sha256": "ef0cf2f95e081c23fd242e4460ef57ae23586ee93225e67ad65bb6c1cf013d76",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/implementation/tasks/M01/TASK-0018.md": {
+    "sha256": "ff088a820e9983643584d10186f18b40e707f580954463420f6185327f5d6bb4",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/implementation/tasks/M01/TASK-0019.md": {
+    "sha256": "2b54fd507eb0075b99f34faf64749a878bb7d570e878cf7ba636e65e9a717f0f",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/implementation/tasks/M01/TASK-0020.md": {
+    "sha256": "8e9218a3ecf2bec7ba6982339c347f35960a90bbe1271c48415424e36febe0b3",
+    "source": "M00-W7-preliminary.zip"
+  },
+  "docs/integrations/authentication-adapter.md": {
+    "sha256": "b47f28fb27dbc8a4c84a3f51dcf517b8f1fad06711156d9a5359a34a54d2e8a8",
+    "source": "M00-W2-data-integrations.zip"
+  },
+  "docs/integrations/demo-adapter.md": {
+    "sha256": "59c6ca3aa3e2ca17ec809701460d0c74c4461e09274f815ace347b019260c227",
+    "source": "M00-W2-data-integrations.zip"
+  },
+  "docs/integrations/exchange-rate-provider.md": {
+    "sha256": "71852304ef9620029cf75e124ebad57747f8a56814cb30ca9ec23602882d6ef2",
+    "source": "M00-W2-data-integrations.zip"
+  },
+  "docs/integrations/pdf-exporter.md": {
+    "sha256": "05b4e10ad2a42b40c242b18932890592271c97a1a870e827d392f043cb3f9cd4",
+    "source": "M00-W2-data-integrations.zip"
+  },
+  "docs/integrations/supabase-adapter.md": {
+    "sha256": "5b301a4e079f611b07da4072dd5b8f8c22a2c165fa6ada0f0c45dfbc3276f3f6",
+    "source": "M00-W2-data-integrations.zip"
+  },
+  "docs/product/features/authentication.md": {
+    "sha256": "c7db97915abbd61e0085e9157c77e0923c050baed01ec0c716efedd32e7b11de",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/features/clients.md": {
+    "sha256": "1e26b3ac602abc64dc6ac483ba6b59da4a05c2b91019036ea0cf87b0a00ffc2b",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/features/dashboard.md": {
+    "sha256": "74d70fba314bf185950f2c93a8f037cb2a9c20782eae274bd2c2b1d4f6f533f1",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/product/features/demo-mode.md": {
+    "sha256": "7e05fd56c75ac3ca7675093768675dc3e875df78067bfb77e724349544dd4c94",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/features/exchange-rates.md": {
+    "sha256": "dc82f571695d0f68fc673f3bb4485e4dfb8be84972bafcb808c349de6a011671",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/features/internationalization.md": {
+    "sha256": "d008cf87e73c11dfe1f0b2fc2df02165c5f48fbe93127fc2d1bca88dce679a7a",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/features/landing.md": {
+    "sha256": "2feb4875640b6919ac8314e09bc77bc3afb7bb5e6c9e1e004f9de40f6ccec99e",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/features/pdf-export.md": {
+    "sha256": "3eae9d8de29775b058ef6db8a31d3d1d6855b0ee5c66852d4397679a1bed6a95",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/features/profile-and-settings.md": {
+    "sha256": "76fd2a752604e08b0269bf9caab59008143a9a63d7931adb6411ddf0199d8648",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/features/quotes.md": {
+    "sha256": "22cf3bcb9c3963c20f5597aa61d15c0f95442117f1bdc1bec7f525ace68104e5",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/functional-requirements.md": {
+    "sha256": "29c75d291e80fc8df1ef5bc9f24e93b5b8bc977cba2fa1d489f8771c4daa2721",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/non-functional-requirements.md": {
+    "sha256": "0041f6bf739681e7f35051d10aada0335cb13b448aa7ffa7289376aaac6fc6a3",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/product-limitations.md": {
+    "sha256": "1471131c92bc2a6fc02c4486ef179879b6c12181c9ae72eb7e03a0606529b8e9",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/product-scope.md": {
+    "sha256": "5f74024d968fc4484e3c05201b13eaffe42cb3a9d261071df02fec1713f8c48d",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/product-vision.md": {
+    "sha256": "0c8bb2bfa1c7b5e2ce5cd9699cbf03f331800640eac97efc82b617631c9b1aa3",
+    "source": "M00-W2-product.zip"
+  },
+  "docs/product/user-journeys.md": {
+    "sha256": "7796cc31376b52a130d43c48e9e3bf4b94da49af2babc2a43eca86dd2d580df0",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/reference/glossary.md": {
+    "sha256": "a8bd182ace4e481482ca12425e59f5df5a5014e304f02c2687b7580defd9cc24",
+    "source": "M00-W2-governance.zip"
+  },
+  "docs/reference/original-sources/Portfolio_Engineering_Requirements_Checklist_v2(2).md": {
+    "sha256": "92ea69d0f59620b153b92053f93a796abd38c5952999849e1a9e108ffb45bd54",
+    "source": "Portfolio_Engineering_Requirements_Checklist_v2(2).md"
+  },
+  "docs/reference/original-sources/QuoteBuilder_MVP_Agent_Spec(1).md": {
+    "sha256": "b1a924b9d29cf9f77333d4f9e4873629a660d764d3f8b8e13fee309416f104e6",
+    "source": "QuoteBuilder_MVP_Agent_Spec(1).md"
+  },
+  "docs/testing/manual-verification.md": {
+    "sha256": "ca8b866110ac1ddc126fd0dec0c809f608e8f8361bdf0d2d23e9b4cd80f75a5e",
+    "source": "M00-W2-testing.zip"
+  },
+  "docs/testing/quality-gates.md": {
+    "sha256": "dce50e3ebc09b4f163eb1569a3f74b831637534570a9fc13687e03fe6cc51b84",
+    "source": "M00-W2-testing.zip"
+  },
+  "docs/testing/test-coverage-matrix.md": {
+    "sha256": "f6cd14a8e0b950e64255d59fd56e5dc6385a173f15c09af164890249b9eb633c",
+    "source": "M00-W2-testing.zip"
+  },
+  "docs/testing/test-data-and-fixtures.md": {
+    "sha256": "850c685517ba96fd0a5534fca711b0ba45b65f3dae72ff5103bd0c7c936d630d",
+    "source": "M00-W3-source-corrections.zip"
+  },
+  "docs/testing/test-integrity-policy.md": {
+    "sha256": "173f412594198b5e2160ac817b1ad0ae12dce5ca0b88a757c2d95014d12316da",
+    "source": "M00-W2-testing.zip"
+  },
+  "docs/testing/testing-strategy.md": {
+    "sha256": "8d6fe0a320c263c9e1dd7f400b9945aba4324b40c13b2e0a28d6b34ee380fbad",
+    "source": "M00-W2-testing.zip"
+  }
+}

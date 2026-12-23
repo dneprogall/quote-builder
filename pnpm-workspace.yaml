@@ -1,0 +1,4 @@
+strictPeerDependencies: true
+autoInstallPeers: false
+engineStrict: true
+minimumReleaseAge: 1440
