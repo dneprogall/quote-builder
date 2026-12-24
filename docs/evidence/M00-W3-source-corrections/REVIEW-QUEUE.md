@@ -1,0 +1,562 @@
+# Review queue
+
+Excluded tables, candidate wording and contextual lines require manual classification; this is not a complete omission inventory.
+
+- `docs/architecture/application-architecture.md:10` Baseline: EB-001 pending. Working canonical wording based on approved consolidation register, W2-B01 and available Stage 03–13 decision context. Not execution authorization or verified implementation.
+- `docs/architecture/application-architecture.md:15` ```text
+- `docs/architecture/application-architecture.md:21` ```
+- `docs/architecture/application-architecture.md:26` | Consumer | Permitted dependency direction |
+- `docs/architecture/application-architecture.md:27` |---|---|
+- `docs/architecture/application-architecture.md:28` | Domain | Pure domain and suitable pure shared utilities; no React, SDK, browser storage or IO |
+- `docs/architecture/application-architecture.md:29` | Application | Domain, application ports and suitable shared contracts; no concrete provider SDK |
+- `docs/architecture/application-architecture.md:30` | Presentation | Application public interfaces, hooks, shared UI and presentation utilities; no direct SDK or persistence access |
+- `docs/architecture/application-architecture.md:31` | Infrastructure | Application ports, domain types and boundary mapping; no feature presentation |
+- `docs/architecture/application-architecture.md:32` | App composition | Concrete adapters and public feature entry points; wires dependencies explicitly |
+- `docs/architecture/application-architecture.md:33` | Shared | Lower-level shared modules; no feature or app imports |
+- `docs/architecture/configuration.md:10` Baseline: EB-001 pending. Working canonical wording based on approved consolidation register, W2-B01 and available Stage 03–13 decision context. Not execution authorization or verified implementation.
+- `docs/architecture/configuration.md:15` | Runtime | Data target | Constraint |
+- `docs/architecture/configuration.md:16` |---|---|---|
+- `docs/architecture/configuration.md:17` | Local development | Explicit local Supabase or isolated demo | Synthetic data; no implicit hosted target |
+- `docs/architecture/configuration.md:18` | Local/CI integration | Explicit isolated local Supabase | Fail closed before destructive operations |
+- `docs/architecture/configuration.md:19` | Preview | Demo localStorage only | No production keys/auth path; noindex is not security |
+- `docs/architecture/configuration.md:20` | Production public/demo | Static SPA and demo repository | No dependency on production Auth availability |
+- `docs/architecture/configuration.md:21` | Production private | Authorized single hosted Supabase | RLS and owner-scoped access |
+- `docs/architecture/configuration.md:24` Provide .env.example with safe placeholders and documentation. Browser build variables are public; only approved Supabase URL/public client key may enter the production client bundle. Never include service-role credentials, database passwords, deployment tokens or private environment values. Do not assume Vite prefixes make values secret. Preview build must exclude production backend configuration. Validate actual bundle and runtime behavior. Exact variable names, CI secrets and environment file conventions are pending foundation/deployment documentation; no live values are supplied here.
+- `docs/architecture/configuration.md:30` Test missing/invalid configuration, public/demo independence, production private fail-closed behavior, preview isolation, local target guard and absence of secret leakage. VAL-001/002/003/007/008 and relevant spikes remain pending; no actual environment has been configured or tested. See [overview](overview.md) and [dependency compatibility](dependency-compatibility.md).
+- `docs/architecture/dependency-compatibility.md:10` Baseline: EB-001 pending. Working canonical wording based on approved consolidation register, W2-B01 and available Stage 03–13 decision context. Not execution authorization or verified implementation.
+- `docs/architecture/dependency-compatibility.md:13` Exact versions are deliberately pending VAL-005 and applicable spikes. A candidate is not a verified dependency.
+- `docs/architecture/dependency-compatibility.md:15` | Area | Selected direction / candidate | Adoption milestone / prerequisite |
+- `docs/architecture/dependency-compatibility.md:16` |---|---|---|
+- `docs/architecture/dependency-compatibility.md:17` | Runtime/toolchain | Node 26 LTS preferred; Node 24 fallback conditional; pnpm, Vite, strict TS | M01; VAL-005, SPK-04/05 |
+- `docs/architecture/dependency-compatibility.md:18` | UI/runtime | React, React Router, TanStack Query, Zustand as justified | M01–02; SPK-05 |
+- `docs/architecture/dependency-compatibility.md:19` | Design | Tailwind semantic CSS variables, Radix wrappers, CVA, clsx, tailwind-merge, Lucide, Inter Cyrillic | M02 onward; SPK-05 |
+- `docs/architecture/dependency-compatibility.md:20` | Localization | i18next | M02 |
+- `docs/architecture/dependency-compatibility.md:21` | Forms and validation | React Hook Form, Zod | M03 |
+- `docs/architecture/dependency-compatibility.md:22` | Data | Supabase JS, local CLI/Docker | M01/M03; SPK-06/07/08 |
+- `docs/architecture/dependency-compatibility.md:23` | Finance | decimal.js | M05; SPK-08 |
+- `docs/architecture/dependency-compatibility.md:24` | Reordering | dnd-kit | M06; keyboard/touch verification |
+- `docs/architecture/dependency-compatibility.md:25` | PDF | @react-pdf/renderer candidate | M07; SPK-10 |
+- `docs/architecture/dependency-compatibility.md:26` | Charts | Recharts | M08; lazy loading |
+- `docs/architecture/dependency-compatibility.md:27` | FX | Frankfurter v2 candidate | M08; VAL-004/SPK-09 |
+- `docs/architecture/dependency-compatibility.md:28` | Demo concurrency | Web Locks API candidate | Before dependent writes; SPK-11 |
+- `docs/architecture/dependency-compatibility.md:29` | Testing | Vitest, RTL, user-event, MSW, V8, Playwright, axe/jest-axe, Storybook | Progressive M01–10 |
+- `docs/architecture/dependency-compatibility.md:30` | Engineering | ESLint, Prettier, Husky, GitHub Actions | M01 |
+- `docs/architecture/dependency-compatibility.md:33` Validate runtime/OS/browser compatibility, peer dependency constraints, ESM/build/test integration, license, maintenance/security posture, free-tier constraints and actual required behavior. Pin selected versions and runtime; commit lockfile; use frozen installation in CI. Do not add unused dependencies or adopt an unvalidated candidate. New dependency adoption and consequential substitutions require owner approval. No unreviewed remote scripts or global installs without authorization.
+- `docs/architecture/dependency-compatibility.md:36` Record candidate/version, environment, official evidence, experiment commands, results, limitations, decision and affected tasks. VAL-005 and SPK-04/05 are pending; no installation or compatibility test has been performed. Provider and operational eligibility remain separate gates. Failed or inconclusive validation blocks dependent adoption; do not silently downgrade requirements. See [configuration](configuration.md).
+- `docs/architecture/error-handling.md:10` Baseline: EB-001 pending. Working canonical wording based on approved consolidation register, W2-B01 and available Stage 03–13 decision context. Not execution authorization or verified implementation.
+- `docs/architecture/error-handling.md:15` | Category | Expected response |
+- `docs/architecture/error-handling.md:16` |---|---|
+- `docs/architecture/error-handling.md:17` | Validation | Inline localized field errors; retain input |
+- `docs/architecture/error-handling.md:18` | Invalid credentials | Safe localized authentication feedback |
+- `docs/architecture/error-handling.md:19` | Unauthorized/session expired | Revalidate session, clear private runtime as required, sign-in path |
+- `docs/architecture/error-handling.md:20` | Forbidden / unavailable owned record | Safe denial/not-found behavior without disclosing other owners' data |
+- `docs/architecture/error-handling.md:21` | Conflict | Preserve draft, explain stale version; explicit recovery, no silent overwrite |
+- `docs/architecture/error-handling.md:22` | Constraint / number collision / referenced client | Explain actionable failure, preserve data, no false success |
+- `docs/architecture/error-handling.md:23` | Network / transient provider | Localized retry state for eligible reads; no automatic non-idempotent retry |
+- `docs/architecture/error-handling.md:24` | Demo corruption / quota | Explain local failure; safe reset/recovery path, no production fallback |
+- `docs/architecture/error-handling.md:25` | FX unavailable | Last-success stale indication or unavailable; no misleading partial total |
+- `docs/architecture/error-handling.md:26` | PDF failure | Report export failure without rolling back saved quote |
+- `docs/architecture/error-handling.md:27` | Unexpected UI error | Scoped error boundary and recovery; preserve unaffected sections where feasible |
+- `docs/architecture/overview.md:10` Baseline: EB-001 pending. Working canonical wording based on approved consolidation register, W2-B01 and available Stage 03–13 decision context. Not execution authorization or verified implementation.
+- `docs/architecture/overview.md:15` ```mermaid
+- `docs/architecture/overview.md:25` ```
+- `docs/architecture/overview.md:30` | Boundary | Responsibility |
+- `docs/architecture/overview.md:31` |---|---|
+- `docs/architecture/overview.md:32` | Browser presentation | Accessible DS compositions, routing, form interaction |
+- `docs/architecture/overview.md:33` | Application | Use cases, ports, orchestration, normalized outcomes |
+- `docs/architecture/overview.md:34` | Domain | Pure validation, financial calculations and business invariants |
+- `docs/architecture/overview.md:35` | Infrastructure | SDK calls, persistence, mapping, provider adapters |
+- `docs/architecture/overview.md:36` | Managed database | Ownership, RLS, constraints, atomic persistence and concurrency |
+- `docs/architecture/routing-and-navigation.md:10` Baseline: EB-001 pending. Working canonical wording based on approved consolidation register, W2-B01 and available Stage 03–13 decision context. Not execution authorization or verified implementation.
+- `docs/architecture/routing-and-navigation.md:15` | Route pattern (working notation) | Access / screen |
+- `docs/architecture/routing-and-navigation.md:16` |---|---|
+- `docs/architecture/routing-and-navigation.md:17` | `/` | Public landing |
+- `docs/architecture/routing-and-navigation.md:18` | `/sign-in`, `/sign-up` | Public authentication; unavailable in demo-only preview |
+- `docs/architecture/routing-and-navigation.md:19` | `/app`, `/demo` | Mode root, dashboard entry |
+- `docs/architecture/routing-and-navigation.md:20` | `/{mode}/dashboard` | Dashboard |
+- `docs/architecture/routing-and-navigation.md:21` | `/{mode}/clients` | Client list and create/edit modal workflow |
+- `docs/architecture/routing-and-navigation.md:22` | `/{mode}/clients/:id` | Client details and related quotes |
+- `docs/architecture/routing-and-navigation.md:23` | `/{mode}/quotes` | Quote list |
+- `docs/architecture/routing-and-navigation.md:24` | `/{mode}/quotes/new` | New quote editor |
+- `docs/architecture/routing-and-navigation.md:25` | `/{mode}/quotes/:id` | Quote details |
+- `docs/architecture/routing-and-navigation.md:26` | `/{mode}/quotes/:id/edit` | Quote editor |
+- `docs/architecture/routing-and-navigation.md:27` | `/{mode}/quotes/:id/preview` | Saved document preview |
+- `docs/architecture/routing-and-navigation.md:28` | `/{mode}/settings` | Profile/settings |
+- `docs/architecture/state-management.md:10` Baseline: EB-001 pending. Working canonical wording based on approved consolidation register, W2-B01 and available Stage 03–13 decision context. Not execution authorization or verified implementation.
+- `docs/architecture/state-management.md:13` | State | Authoritative owner |
+- `docs/architecture/state-management.md:14` |---|---|
+- `docs/architecture/state-management.md:15` | Persisted entities, lists, aggregates | TanStack Query over selected repository |
+- `docs/architecture/state-management.md:16` | Editor and other form drafts | React Hook Form |
+- `docs/architecture/state-management.md:17` | Filters, sort, pagination | Canonical URL search parameters |
+- `docs/architecture/state-management.md:18` | Totals and validation-derived values | Pure domain functions over current inputs |
+- `docs/architecture/state-management.md:19` | Transient component interaction | Local React state; Zustand only for justified shared UI state |
+- `docs/architecture/state-management.md:20` | Session | Auth adapter and runtime session lifecycle |
+- `docs/architecture/state-management.md:21` | Theme/language | Preference lifecycle; account persistence where applicable |
+- `docs/architecture/state-management.md:22` | Demo records | Versioned isolated localStorage repository |
+- `docs/architecture/state-management.md:23` | Public FX rates | Public cache with 24-hour freshness and last-success fallback |
+- `docs/architecture/state-management.md:33` | Successful mutation | Affected read models |
+- `docs/architecture/state-management.md:34` |---|---|
+- `docs/architecture/state-management.md:35` | Client create/update/delete | Client lists/details; related quote views and document model where affected |
+- `docs/architecture/state-management.md:36` | Quote create/update/duplicate/delete/status | Quote lists/details, related client quotes, dashboard aggregates/recent |
+- `docs/architecture/state-management.md:37` | Profile update | Profile/settings, defaults for future quotes, live document details, profile-currency dashboard |
+- `docs/architecture/state-management.md:38` | Demo reset | Demo entity lists/details and aggregates |
+- `docs/architecture/state-management.md:39` | Logout/account switch | Entire previous private runtime |
+- `docs/data/data-access-contracts.md:10` EB-001 pending. Working wording based on approved consolidation register, B01–B03 and available Stage 05–13 decision context. No implementation authorization. Atomic IDs and historical audit pending W3.
+- `docs/data/data-access-contracts.md:13` These are behavioral contracts, not frozen TypeScript signatures. Application owns ports; adapters implement them without exposing SDK records. See [use cases](../domain/application-use-cases.md).
+- `docs/data/data-access-contracts.md:15` | Port | Operations | Success / failure |
+- `docs/data/data-access-contracts.md:16` |---|---|---|
+- `docs/data/data-access-contracts.md:17` | Auth | register, sign in/out, restore, change password | confirmed session/outcome; safe auth error |
+- `docs/data/data-access-contracts.md:18` | Profile | read, update with expectedVersion | owned revision; conflict preserves draft |
+- `docs/data/data-access-contracts.md:19` | Clients | list, read, create, update, delete, related quotes | owned page/record; constraint/conflict/not-found |
+- `docs/data/data-access-contracts.md:20` | Quotes | list, read, create, update, duplicate, status, delete | confirmed aggregate/revision; atomic failure |
+- `docs/data/data-access-contracts.md:21` | Dashboard | counts, chart, recent, monetary projections | independent results; section-local failure |
+- `docs/data/data-access-contracts.md:22` | FX | supported rates | validated public rates or stale/unavailable |
+- `docs/data/data-access-contracts.md:23` | PDF | render document model | file or export failure |
+- `docs/data/data-access-contracts.md:24` | Demo reset | explicit reset | confirmed isolated seed or storage failure |
+- `docs/data/data-access-contracts.md:27` Validate filters and pagination at boundary; clients search name/company/email, page size 20; quote search number/title/client, filters status/client/currency; total sort only for one currency. Exact URL keys, defaults and tie-breakers remain open from B02. No unbounded client-side download as substitute for server aggregates. Safe not-found must not reveal other owners.
+- `docs/data/data-mapping.md:10` EB-001 pending. Working wording based on approved consolidation register, B01–B03 and available Stage 05–13 decision context. No implementation authorization. Atomic IDs and historical audit pending W3.
+- `docs/data/data-mapping.md:16` Use exact decimal strings at domain/application boundaries and NUMERIC in PostgreSQL. JSON numeric decoding through JS Number can lose precision before mapping; converting a rounded Number to string does not recover it. SPK-08 must demonstrate a lossless read/write path, including RPC results and aggregate queries. Candidate text projection/transport is not an approved implementation. Validate raw scale before SQL narrowing casts. Preserve currency precision and exact magnitude; no parseFloat or binary floating arithmetic for money.
+- `docs/data/database-functions.md:10` EB-001 pending. Working wording based on approved consolidation register, B01–B03 and available Stage 05–13 decision context. No implementation authorization. Atomic IDs and historical audit pending W3.
+- `docs/data/database-functions.md:13` The planned RPC `save_quote_with_items` owns the transaction boundary for quote header, items, totals and number allocation. Its exact SQL signature and return DTO are not frozen. Derive caller identity from authenticated context; reject missing identity. Validate owned client, supported values, raw numeric scale/ranges, 1–50 items, unique stable item IDs and valid ordering before committing. For update, compare expectedVersion atomically with persisted version and increment on success. Reject stale writes; do not overwrite. Allocate automatic numbers owner-scoped under concurrency; enforce unique owner/number even for manually edited numbers. Return confirmed saved aggregate/revision. Any failure rolls back all changes in the operation.
+- `docs/data/database-functions.md:18` Duplicate creates a new aggregate atomically with new identity/number, Draft, today and no expiry; exact copied fields remain open. Status and deletion require ownership and concurrency protection; exact signatures pending. Client deletion relies on FK restriction under races. Profile initialization must be safe for repeated session restoration; exact mechanism pending. Dashboard uses owner-scoped server aggregates, independent sections and UTC createdAt period. Return monetary groups by currency for application FX projection; exact grouping/query signatures require review, and sixth KPI remains W2-OI-01.
+- `docs/data/database-schema.md:10` EB-001 pending. Working wording based on approved consolidation register, B01–B03 and available Stage 05–13 decision context. No implementation authorization. Atomic IDs and historical audit pending W3.
+- `docs/data/database-schema.md:15` | Relation | Columns / constraints |
+- `docs/data/database-schema.md:16` |---|---|
+- `docs/data/database-schema.md:17` | profiles | Auth user ID primary key; display name, business name/email/phone/address, default currency/tax, language/theme, version; account email is not an editable profile field. |
+- `docs/data/database-schema.md:18` | clients | UUID primary key, owner ID, name/email required, company/phone/address optional, timestamps, version; unique owner/id pair for composite references. |
+- `docs/data/database-schema.md:19` | quotes | UUID primary key, owner ID, client ID, number, title, status, issue/expiry, currency, discount kind/value, tax rate, notes, calculated totals, timestamps, version; unique owner/number; composite owner/client FK with RESTRICT. |
+- `docs/data/database-schema.md:20` | quote_items | UUID primary key, parent quote ID, position, description, quantity, unit price, percentage discount; parent FK CASCADE; unique position per quote. |
+- `docs/data/database-schema.md:21` | quote_number_counters | Owner primary key, allocation state; owner-scoped uniqueness, not gapless numbering. |
+- `docs/data/database-schema.md:29` | Relation | Authenticated owner | Other owner / anonymous |
+- `docs/data/database-schema.md:30` |---|---|---|
+- `docs/data/database-schema.md:31` | profiles | Read/update own; initialization through approved lifecycle | Denied |
+- `docs/data/database-schema.md:32` | clients | Own CRUD subject to FK restriction | Denied |
+- `docs/data/database-schema.md:33` | quotes/items | Own reads; writes only through authorized aggregate operations | Denied |
+- `docs/data/database-schema.md:34` | counters | Internal allocation only | Denied |
+- `docs/integrations/authentication-adapter.md:10` EB-001 pending. Working wording based on approved consolidation register, B01–B03 and available Stage 05–13 decision context. No implementation authorization. Atomic IDs and historical audit pending W3.
+- `docs/integrations/authentication-adapter.md:13` Production uses Supabase Auth email/password registration, sign-in/out, session restoration and protected routes. Signup explains lack of email ownership verification and recovery and warns against critical data. No SMTP, verification, recovery or change-email flow in P0. Account email is read-only. Profile initialization must be owner-scoped and safe on repeated restoration; mechanism pending.
+- `docs/integrations/demo-adapter.md:10` EB-001 pending. Working wording based on approved consolidation register, B01–B03 and available Stage 05–13 decision context. No implementation authorization. Atomic IDs and historical audit pending W3.
+- `docs/integrations/demo-adapter.md:13` Implement shared repository behavior over isolated versioned localStorage; no Supabase dependency, writes or fallback. Seed fictional one business/account, eight clients, 24 quotes, 1–8 items, USD/EUR/GBP and relative dates. Permanent demo indicator and clear browser-local persistence/storage loss warning. No local migration requirement. Exact storage key/schema version names pending.
+- `docs/integrations/demo-adapter.md:16` Treat quote aggregate as one logical mutation; validate full candidate state before persistence, report success only after storage succeeds. Preserve existing valid state on failed write where possible; do not claim transaction guarantees beyond verified storage behavior. Enforce ownership-equivalent isolation, unique numbers, FK restriction, item order and version conflicts. SPK-11 must validate Web Locks across tabs, including reset and unsupported environments; fail safely rather than silently permit lost updates. Exact locking/storage protocol pending.
+- `docs/integrations/exchange-rate-provider.md:10` EB-001 pending. Working wording based on approved consolidation register, B01–B03 and available Stage 05–13 decision context. No implementation authorization. Atomic IDs and historical audit pending W3.
+- `docs/integrations/exchange-rate-provider.md:13` Frankfurter v2 is a candidate, not verified. VAL-004/SPK-09 must verify all 90 directed nonidentity pairs among USD EUR GBP CAD AUD CHF TRY AED JPY KWD, response semantics, browser access and $0 eligibility. Identity conversion needs no external pair. Do not assume reciprocal or triangulated coverage without approved evidence. Provider interface exposes validated rates and freshness metadata, not raw response objects.
+- `docs/integrations/exchange-rate-provider.md:16` Public localStorage cache, 24h freshness, last-success fallback. Validate positive finite exact rates, supported currencies and provider dates; distinguish stale from unavailable. Exact cache key, rate representation and freshness timestamp semantics pending. No private quote/customer data sent to provider. Approximate profile-currency conversion only dashboard/editor/details; never persist converted quote amounts or include FX in PDF. Currency change is not conversion. Missing required rate makes affected aggregate unavailable, not a misleading partial total. FX rounding of approximate aggregates remains open.
+- `docs/integrations/pdf-exporter.md:10` EB-001 pending. Working wording based on approved consolidation register, B01–B03 and available Stage 05–13 decision context. No implementation authorization. Atomic IDs and historical audit pending W3.
+- `docs/integrations/pdf-exporter.md:13` Candidate @react-pdf/renderer, lazy loaded, subject to SPK-10. Renderer consumes provider-neutral document model shared with HTML preview; no direct database access or independent finance calculation. Use confirmed saved quote, live client/business details and independent EN/RU document language. Business name and valid email required for export eligibility only.
+- `docs/integrations/pdf-exporter.md:16` A4 light, selectable Cyrillic, multipage with repeated headers; demo disclaimer on every page. Include business/client, quote number, dates, ordered items, totals, currency and optional notes. No status/payment/logo/FX. Filename Quote-QT-0001.pdf pattern with demo prefix; exact sanitization pending. No separate print feature. Font licensing, embedding, layout and browser compatibility require validation; do not assume candidate support.
+- `docs/integrations/supabase-adapter.md:10` EB-001 pending. Working wording based on approved consolidation register, B01–B03 and available Stage 05–13 decision context. No implementation authorization. Atomic IDs and historical audit pending W3.
+- `docs/integrations/supabase-adapter.md:19` Normalize provider failures; preserve draft on conflict and do not blindly retry writes. Validate actual saved revision and exact decimal transport. VAL-001/SPK-01 free eligibility, SPK-06 local CI and SPK-08 decimal transport remain pending. Run shared contracts and real A/B/anon tests, inspect grants, test rollback and concurrent writes. See [schema](../data/database-schema.md), [functions](../data/database-functions.md), [mapping](../data/data-mapping.md).
+- `docs/architecture/performance.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/architecture/performance.md:13` | Metric | Target |
+- `docs/architecture/performance.md:14` |---|---|
+- `docs/architecture/performance.md:15` | LCP field p75 | <=2.5 s |
+- `docs/architecture/performance.md:16` | INP field p75 | <=200 ms |
+- `docs/architecture/performance.md:17` | CLS field p75 | <=0.1 |
+- `docs/architecture/performance.md:18` | Landing JS gzip | <=150 KB |
+- `docs/architecture/performance.md:19` | App shell JS gzip | <=250 KB |
+- `docs/architecture/performance.md:20` | Standard save | <=2 s |
+- `docs/architecture/performance.md:21` | Standard PDF | <=3 s |
+- `docs/architecture/performance.md:22` | 50-item PDF | <=10 s |
+- `docs/architecture/security.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/architecture/security.md:19` HTTPS, restrictive CSP compatible with validated dependencies, frame protection, content-type protection, referrer policy and appropriate permissions policy. Validate actual headers and callbacks; exact values pending. No public sourcemaps. Preview demo-only, no production configuration; noindex is not access control. No service worker P0. See [configuration](configuration.md), [threat model](threat-model.md), [CI](../deployment/ci-cd.md).
+- `docs/architecture/threat-model.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/architecture/threat-model.md:15` | Threat | Mitigation / verification |
+- `docs/architecture/threat-model.md:16` |---|---|
+- `docs/architecture/threat-model.md:17` | Spoofed identity | Auth JWT, server identity, real local tests |
+- `docs/architecture/threat-model.md:18` | Cross-owner reads | RLS, known-ID A/B tests |
+- `docs/architecture/threat-model.md:19` | Cross-owner writes | RLS/grants, RPC checks |
+- `docs/architecture/threat-model.md:20` | Cross-owner client reference | Composite FK |
+- `docs/architecture/threat-model.md:21` | Direct aggregate mutation | Restrict grants, atomic RPC |
+- `docs/architecture/threat-model.md:22` | Lost update | Expected version, concurrency tests |
+- `docs/architecture/threat-model.md:23` | Partial save | Transaction rollback tests |
+- `docs/architecture/threat-model.md:24` | Tampered financial totals | Structural checks; frontend trust residual |
+- `docs/architecture/threat-model.md:25` | XSS | Safe rendering, CSP, input validation |
+- `docs/architecture/threat-model.md:26` | Open redirect | Safe returnTo validation |
+- `docs/architecture/threat-model.md:27` | Session/cache leakage | Mode/account isolation and cleanup |
+- `docs/architecture/threat-model.md:28` | Credential leakage | Least privilege, scanning, sanitized evidence |
+- `docs/architecture/threat-model.md:29` | Malicious PR | No secrets or privileged execution |
+- `docs/architecture/threat-model.md:30` | Supply-chain compromise | Frozen lockfile, pinned actions, review |
+- `docs/architecture/threat-model.md:31` | Preview exposure | Demo-only, no production config |
+- `docs/architecture/threat-model.md:32` | FX failure or malformed data | Validate, cache fallback, no partial total |
+- `docs/architecture/threat-model.md:33` | PDF resource exhaustion | Bounded items, artifact/performance checks |
+- `docs/architecture/threat-model.md:34` | Data loss / free-tier outage | Local encrypted backups, recovery runbooks |
+- `docs/deployment/backup-and-recovery.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/ci-cd.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/ci-cd.md:15` Candidate workflows: ci.yml, release-checks.yml, security.yml, deploy-production.yml. Introduce progressively M01–M10. Pin actions by SHA, runtime exact version and frozen pnpm lockfile; cache package store not node_modules. No cross-revision build reuse. Cancel superseded PR jobs, not production deployments. Aggregate CI / Quality Gate fails on missing, skipped, cancelled or failed mandatory checks. Verify failure detection. See [quality gates](../testing/quality-gates.md).
+- `docs/deployment/ci-cd.md:21` Sanitized synthetic evidence only. Retention: success 7 days, failure 14 days, release 30 days, large traces 7 days. Preserve durable evidence outside expiring CI artifacts. Preview demo-only; production manual authorized exact main revision, serialized. Actual workflow syntax and runner availability pending.
+- `docs/deployment/environment-configuration.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/environment-configuration.md:13` | Environment | Backend | Data |
+- `docs/deployment/environment-configuration.md:14` |---|---|---|
+- `docs/deployment/environment-configuration.md:15` | Local dev/test | Explicit local Supabase or demo | Synthetic |
+- `docs/deployment/environment-configuration.md:16` | CI | Ephemeral local Supabase | Synthetic |
+- `docs/deployment/environment-configuration.md:17` | Preview | Demo only | Synthetic localStorage |
+- `docs/deployment/environment-configuration.md:18` | Production | Single authorized hosted Supabase for private app | User-owned |
+- `docs/deployment/environment-configuration.md:20` Public/demo works without backend configuration. Private mode fails closed if configuration invalid. No hosted fallback for local tests. Provide .env.example with placeholders; browser build config public. Deployment token and DB credentials scoped to authorized jobs only. Never expose service role. Before migration/reset/restore confirm target, authorization, sensitivity, impact and backup. Unknown target blocks. Exact names and provider commands pending validation. See [runtime configuration](../architecture/configuration.md).
+- `docs/deployment/infrastructure.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/infrastructure.md:13` Strict $0 recurring and usage cost; no paid domain, SMTP, hosting, external telemetry or agent infrastructure. Maximum one hosted Supabase project; local Docker instances allowed. Cloudflare Pages Free static SPA via Wrangler Direct Upload from GitHub Actions. GitHub Free public repository, standard hosted Linux runner candidate. No custom backend. No provider capability is verified by this document.
+- `docs/deployment/infrastructure.md:15` | Validation | Required evidence |
+- `docs/deployment/infrastructure.md:16` |---|---|
+- `docs/deployment/infrastructure.md:17` | VAL-001 / SPK-01 | Supabase free eligibility, limits, pause, backup and auth constraints |
+- `docs/deployment/infrastructure.md:18` | VAL-002 / SPK-02 | Pages free limits, direct upload, HTTPS and preview |
+- `docs/deployment/infrastructure.md:19` | VAL-003 / SPK-03 | GitHub Free controls and CI eligibility |
+- `docs/deployment/infrastructure.md:20` | VAL-005 / SPK-04–05 | Supported runtime and compatible pinned dependencies |
+- `docs/deployment/infrastructure.md:21` | SPK-06 | Isolated local Supabase CI |
+- `docs/deployment/infrastructure.md:22` | VAL-007 / SPK-12 | SPA deep links and missing asset 404 |
+- `docs/deployment/infrastructure.md:23` | VAL-008 / SPK-13 | Preview isolation and noindex |
+- `docs/deployment/infrastructure.md:24` | VAL-009 / SPK-14 | Local backup and restore |
+- `docs/deployment/infrastructure.md:25` | VAL-010 / SPK-15 | Release metadata |
+- `docs/deployment/infrastructure.md:27` Check official terms and practical evidence before applicable gate. If free eligibility fails, stop affected work and escalate; no automatic paid upgrade or second project. Node 26 LTS preferred, Node 24 fallback conditional on validation; exact versions not yet selected. Historical FIR/VG mappings pending.
+- `docs/deployment/operations.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/operations.md:15` | Severity | Example |
+- `docs/deployment/operations.md:16` |---|---|
+- `docs/deployment/operations.md:17` | SEV1 | Exposure, corruption, financial integrity |
+- `docs/deployment/operations.md:18` | SEV2 | Auth or core workflow failure |
+- `docs/deployment/operations.md:19` | SEV3 | FX or isolated feature failure |
+- `docs/deployment/operations.md:20` | SEV4 | Cosmetic defect |
+- `docs/deployment/readiness-checklist.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/readiness-checklist.md:22` Exact candidate, explicit authorization, backup/migrations as applicable, DB verification, deploy, smoke, record, stable tag and owner acceptance.
+- `docs/deployment/readiness-checklist.md:24` All checks currently Not Run unless separately evidenced. Missing/failed/blocked/inconclusive mandatory checks fail closed. Historical FIR/VG/CG identifiers pending reconciliation. See [quality gates](../testing/quality-gates.md).
+- `docs/deployment/release-process.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/release-process.md:13` SemVer 0.x development, 1.0.0-rc.1 candidate, 1.0.0 stable. All applicable P0 verified, M00–10 accepted, CI/security/finance/contracts/browser/PDF/a11y/performance/docs/risk evidence bound to exact revision. Owner authorizes exact selected main commit and target. No agent self-authorization.
+- `docs/deployment/release-process.md:16` 1. Record candidate revision, scope, risks and authorization.
+- `docs/deployment/release-process.md:17` 2. Build and verify exact candidate; no cross-commit artifact reuse.
+- `docs/deployment/release-process.md:24` States: Candidate Ready, Authorized, Deploying, Deployed, Accepted, Failed, Rolled Back. VAL-010 resolves stable metadata before tag; do not silently rebuild different artifact. Failed checks stop affected release. See [rollback](rollback-process.md).
+- `docs/deployment/release-process.md:27` Landing, HTTPS/headers, deep link, unknown route, missing asset, demo independence/edit/PDF, synthetic signup/session/protected routes/business/client/quote/PDF/dashboard/logout/metadata. Historical PST01–18 mapping pending. Portfolio evidence sanitized, no private data. Release and portfolio acceptance distinct.
+- `docs/deployment/risk-register.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/risk-register.md:13` Historical identifiers retained from available decision context; owner acceptance and evidence pending. No risk is automatically accepted.
+- `docs/deployment/risk-register.md:15` | ID | Risk | Control / response |
+- `docs/deployment/risk-register.md:16` |---|---|---|
+- `docs/deployment/risk-register.md:17` | IR01 | Free project pause | Monitor terms; recovery runbook |
+- `docs/deployment/risk-register.md:18` | IR02 | Capacity | Measure usage |
+- `docs/deployment/risk-register.md:19` | IR03 | Quota | Stop before cost |
+- `docs/deployment/risk-register.md:20` | IR04 | Terms change | Revalidate eligibility |
+- `docs/deployment/risk-register.md:21` | IR05 | FX coverage | All 90 pairs spike |
+- `docs/deployment/risk-register.md:22` | IR06 | FX downtime | Validated cache fallback |
+- `docs/deployment/risk-register.md:23` | IR07 | Forgotten password | P1 recovery warning |
+- `docs/deployment/risk-register.md:24` | IR08 | Unverified email | Explicit limitation |
+- `docs/deployment/risk-register.md:25` | IR09 | Dependencies | Pinned versions and review |
+- `docs/deployment/risk-register.md:26` | IR10 | Deploy failure | Authorized rollback |
+- `docs/deployment/risk-register.md:27` | IR11 | DB loss | Verified local backup |
+- `docs/deployment/risk-register.md:28` | IR12 | Local backup loss | Owner retention and secure storage |
+- `docs/deployment/risk-register.md:29` | IR13 | Agent test manipulation | Protected tests and owner review |
+- `docs/deployment/risk-register.md:30` | IR14 | Credentials | Least privilege and incident response |
+- `docs/deployment/risk-register.md:31` | IR15 | Free-tier changes | Quarterly review |
+- `docs/deployment/rollback-process.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/runbooks/backup-restore.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/runbooks/credential-exposure.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/runbooks/deployment.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/runbooks/incident-response.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/runbooks/provider-limits.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/deployment/runbooks/rollback.md:10` Working canonical specification based on approved consolidation and available Stage 10–13 decisions. EB-001 pending; no execution authorization.
+- `docs/design/component-catalog.md:13` | Components | Behavioral contract |
+- `docs/design/component-catalog.md:14` |---|---|
+- `docs/design/component-catalog.md:15` | Button, IconButton, Link | Correct native semantics, accessible names, focus, disabled/loading behavior; link navigates, button acts |
+- `docs/design/component-catalog.md:16` | Text, Heading, Card, Badge | Semantic hierarchy; badge status readable without color |
+- `docs/design/component-catalog.md:17` | TextField, Textarea, NumberField, DateField | Label, value, help/error association; preserve editable input; exact decimal validation at boundary |
+- `docs/design/component-catalog.md:18` | Select, Checkbox, FormField | Accessible selection, keyboard operation, validation and required indication |
+- `docs/design/component-catalog.md:19` | Dialog, ConfirmDialog | Focus entry/trap/return, accessible title, safe cancel, explicit destructive confirmation |
+- `docs/design/component-catalog.md:20` | Toast | Localized success/error feedback; nonblocking announcement; not sole error channel |
+- `docs/design/component-catalog.md:21` | Tabs | Selected state, keyboard navigation and associated panels |
+- `docs/design/component-catalog.md:22` | Table/DataList | Semantic desktop data and equivalent mobile cards, sort and row actions |
+- `docs/design/component-catalog.md:23` | Pagination, SearchField, FilterControls | URL-owned list state, accessible controls and reset behavior |
+- `docs/design/component-catalog.md:24` | Skeleton, EmptyState, ErrorState, Spinner | Distinct loading/empty/error states; meaningful retry and no misleading data |
+- `docs/design/component-catalog.md:25` | AppShell, PageHeader | Navigation, active state, heading and actions |
+- `docs/design/component-catalog.md:26` | KpiCard, ChartContainer | Labeled values, approximate FX indication, independent states, accessible chart alternative |
+- `docs/design/component-catalog.md:27` | LineItemRow | Stable identity, accessible reorder and move controls, inline validation |
+- `docs/design/component-catalog.md:28` | MoneyDisplay | Locale-aware exact currency precision; no floating-point financial calculations |
+- `docs/design/design-system.md:16` | Wave | Milestone | Scope |
+- `docs/design/design-system.md:17` |---|---|---|
+- `docs/design/design-system.md:18` | DS-W1 | M02 | Tokens, themes, typography, shell |
+- `docs/design/design-system.md:19` | DS-W2 | M02–03 | Forms and feedback |
+- `docs/design/design-system.md:20` | DS-W3 | M03–04 | Dialogs and selects |
+- `docs/design/design-system.md:21` | DS-W4 | M04 | Lists and pagination |
+- `docs/design/design-system.md:22` | DS-W5 | M05–06 | Editor and money controls |
+- `docs/design/design-system.md:23` | DS-W6 | M07–08 | Preview and dashboard |
+- `docs/design/design-system.md:24` | DS-W7 | M09–10 | Audit and remediation |
+- `docs/design/design-tokens.md:14` | Token family (logical names, not final CSS identifiers) | Purpose |
+- `docs/design/design-tokens.md:15` |---|---|
+- `docs/design/design-tokens.md:16` | background, surface, text, muted, border | Page, panels, readable text and boundaries |
+- `docs/design/design-tokens.md:17` | primary, danger, success, warning, focus | Actions, feedback and visible focus |
+- `docs/design/design-tokens.md:18` | typography | Inter, Cyrillic support, hierarchy and readable line height |
+- `docs/design/design-tokens.md:19` | spacing, radii, shadows | Consistent layout and elevation |
+- `docs/design/design-tokens.md:20` | breakpoints, motion | Responsive behavior and reduced-motion support |
+- `docs/design/design-tokens.md:23` Exact palette values, contrast pairs, type scale, spacing steps, radii, shadows, motion durations and CSS variable spellings require historical reconciliation or visual approval. Do not infer them from a palette name. Sidebar desktop threshold is 1024 CSS px; other layout thresholds are pending exact reconciliation. Test viewports are not automatically breakpoints.
+- `docs/design/interaction-patterns.md:13` Use React Hook Form for form state, domain/boundary validation and localized inline errors. Preserve user input on validation, network and version conflicts. Pending actions prevent duplicate submission; no optimistic persistence of non-idempotent writes. Show success/error toast for mutation outcomes (REC-03); persistent errors remain visible where action is required. Confirm destructive actions and distinguish cancel from confirm. Do not silently discard drafts.
+- `docs/design/interaction-patterns.md:15` URL owns search/filter/sort/page. Restore state on back/forward and list return; reset page on changed filters/search. Handle stale search responses; show initial loading, empty dataset, no matching results and recoverable errors distinctly. Keep unaffected dashboard sections available on independent failures. Exact URL defaults remain open.
+- `docs/design/screen-specifications.md:13` | Screen | Required composition and behavior |
+- `docs/design/screen-specifications.md:14` |---|---|
+- `docs/design/screen-specifications.md:15` | Landing | Product name, description, features, actual synthetic screenshots, Try Demo, Sign In/Up; optimized images; backend-independent demo |
+- `docs/design/screen-specifications.md:16` | Sign in/up | Labeled email/password, validation, pending/error feedback, pre-signup warning about deferred verification/recovery |
+- `docs/design/screen-specifications.md:17` | Dashboard | Period selector, six KPI slots (sixth definition unresolved W2-OI-01), status donut, monthly chart, recent five, Create Quote; independent section states, approximate FX |
+- `docs/design/screen-specifications.md:18` | Clients list | Search name/company/email, 300 ms debounce, sort, 20/page, URL restoration, create/edit modal, confirm deletion |
+- `docs/design/screen-specifications.md:19` | Client details | Contact details, related quotes, edit/delete; referenced deletion blocked |
+- `docs/design/screen-specifications.md:20` | Quotes list | Search number/title/client, status/client/currency filters, sort and pagination; total sort only single currency; mobile cards |
+- `docs/design/screen-specifications.md:21` | Quote details | Saved values, status actions, edit/duplicate/delete/preview/export; approximate FX where specified |
+- `docs/design/screen-specifications.md:22` | Quote editor | Client selector and inline create, number/title/dates/currency, 1–50 lines, reorder, discounts/tax/notes, live totals, save and Save & Export; dirty guard |
+- `docs/design/screen-specifications.md:23` | Preview | Saved document model, live business/client details, independent document language, light A4 representation; no separate print feature |
+- `docs/design/screen-specifications.md:24` | Settings | Readonly account email, display/business details, defaults, theme/language, secure password change, demo reset in demo only |
+- `docs/design/screen-specifications.md:25` | Not found / protected access | Meaningful recovery and safe navigation; no private data leakage |
+- `docs/design/visual-references.md:13` | Reference | Status |
+- `docs/design/visual-references.md:14` |---|---|
+- `docs/design/visual-references.md:15` | Dashboard — Light | Pending |
+- `docs/design/visual-references.md:16` | Dashboard — Dark | Pending |
+- `docs/design/visual-references.md:17` | Quotes List — Light | Pending |
+- `docs/design/visual-references.md:18` | Quotes List — Dark | Pending |
+- `docs/design/visual-references.md:22` No mockup is generated or approved in this batch. An existing palette illustration, if retained, is inspiration only until provenance and approval are established. Exact token values and visual dimensions remain open. See [screen specifications](screen-specifications.md) and [tokens](design-tokens.md).
+- `docs/domain/application-use-cases.md:10` EB-001 pending. Working canonical wording of approved decisions; not implementation authorization. Sources: approved consolidation register, W2-B01/B02 and available Stage 05–06, 09, 12 decision context. Atomic IDs and historical audit pending W3.
+- `docs/domain/application-use-cases.md:15` | Use case | Input / precondition | Successful outcome | Failure / side effects |
+- `docs/domain/application-use-cases.md:16` |---|---|---|---|
+- `docs/domain/application-use-cases.md:17` | Register / sign in | Valid credentials; signup limitation warning | Auth session or documented auth outcome | Safe localized errors; no fabricated session |
+- `docs/domain/application-use-cases.md:18` | Restore / sign out | Runtime session | Resolved session / cleared private runtime | Fail closed; no late private cache restoration |
+- `docs/domain/application-use-cases.md:19` | Change password | Authenticated; VAL-006 approved mechanism | Confirmed credential change | No insecure fallback |
+- `docs/domain/application-use-cases.md:20` | Read / update profile | Owner; validated fields; expectedVersion for update | Profile / updated revision | Conflict retains draft; invalidate affected defaults/document/dashboard |
+- `docs/domain/application-use-cases.md:21` | List / read clients | Owner, validated URL filters/sort/page or ID | Page / owned record | Safe not-found; eligible read retry only |
+- `docs/domain/application-use-cases.md:22` | Create / update client | Validated fields; version for update | Saved client revision | Retain input; inline caller selects saved ID only |
+- `docs/domain/application-use-cases.md:23` | Delete client | Owner, confirmation, no referencing quotes | Confirmed deletion | FK restriction or conflict; no false success |
+- `docs/domain/application-use-cases.md:24` | List related quotes | Owned client ID | Owner-scoped results | No cross-owner disclosure |
+- `docs/domain/application-use-cases.md:25` | List / read quotes | Owner, validated filters/sort/page or ID | Page / saved aggregate | Total sort only single currency |
+- `docs/domain/application-use-cases.md:26` | Create quote | Valid snapshot, owned client, 1–50 items | Atomic saved aggregate and allocated/validated number | Rollback all on failure |
+- `docs/domain/application-use-cases.md:27` | Update quote | Valid snapshot and expectedVersion | Atomic updated aggregate, incremented version | Conflict retains draft; no blind retry |
+- `docs/domain/application-use-cases.md:28` | Duplicate quote | Owned source quote | New Draft, new ID/number, today, no expiry | Atomic creation; no source mutation |
+- `docs/domain/application-use-cases.md:29` | Change status | Owned quote, supported status, concurrency protection | Confirmed explicit status update | No email/payment automation |
+- `docs/domain/application-use-cases.md:30` | Delete quote | Owner, confirmation, concurrency contract | Confirmed deletion with items | No partial deletion |
+- `docs/domain/application-use-cases.md:31` | Calculate draft | Valid financial inputs | Exact derived totals | Validation errors; no persistence |
+- `docs/domain/application-use-cases.md:32` | Build document | Saved quote, live client/business, document locale | Provider-neutral document model | Ineligible business blocks export only |
+- `docs/domain/application-use-cases.md:33` | Export PDF | Eligible saved document model | Generated file | Localized error; no persistence rollback |
+- `docs/domain/application-use-cases.md:34` | Read dashboard | Owner, selected UTC period | Independent counts/chart/recent/monetary projections | Preserve unaffected sections |
+- `docs/domain/application-use-cases.md:35` | Read FX | Supported pair(s), public cache/provider | Exact rate representation for approximate projection | Stale fallback or unavailable; no partial total |
+- `docs/domain/application-use-cases.md:36` | Reset demo | Demo runtime, explicit reset | Isolated synthetic dataset restored | Preserve prod/preferences/FX; no hosted fallback |
+- `docs/domain/business-rules.md:10` EB-001 pending. Working canonical wording of approved decisions; not implementation authorization. Sources: approved consolidation register, W2-B01/B02 and available Stage 05–06, 09, 12 decision context. Atomic IDs and historical audit pending W3.
+- `docs/domain/business-rules.md:13` | Field | Rule |
+- `docs/domain/business-rules.md:14` |---|---|
+- `docs/domain/business-rules.md:15` | Client name | Required, max 100 |
+- `docs/domain/business-rules.md:16` | Client email | Required, valid email, max 254 |
+- `docs/domain/business-rules.md:17` | Client company / phone / address | Optional; max 150 / 40 / 500 |
+- `docs/domain/business-rules.md:18` | Profile display name | Max 100 |
+- `docs/domain/business-rules.md:19` | Business name / email / phone / address | Max 150 / 254 / 40 / 500; name and valid email required for PDF eligibility only |
+- `docs/domain/business-rules.md:20` | Quote number | Required, editable, max 50, unique per owner |
+- `docs/domain/business-rules.md:21` | Quote title / notes | Optional, max 150 / 2000 |
+- `docs/domain/business-rules.md:22` | Quote client | Required, belongs to same owner |
+- `docs/domain/business-rules.md:23` | Issue / expiry | Issue required, defaults today; expiry optional, not before issue |
+- `docs/domain/business-rules.md:24` | Items | 1–50; stable IDs and ordered positions; description max 500 |
+- `docs/domain/business-rules.md:25` | Quantity / unit price / discounts / tax | See [financial calculations](financial-calculations.md) |
+- `docs/domain/business-rules.md:26` | Preferences | EN/RU, light/dark; defaults EN/light; default currency USD, tax 0 |
+- `docs/domain/business-rules.md:36` Add/remove/reorder items with accessible controls; order must survive save/reload. Quote save is atomic across header/items/totals, with expectedVersion on updates. No partial persistence, silent overwrite or automatic non-idempotent retry. A stale or failed save preserves input. Currency change warns that amounts are not converted, rounds monetary inputs to new currency precision and revalidates; exact interaction and affected-field matrix remain open before editor implementation.
+- `docs/domain/domain-models.md:10` EB-001 pending. Working canonical wording of approved decisions; not implementation authorization. Sources: approved consolidation register, W2-B01/B02 and available Stage 05–06, 09, 12 decision context. Atomic IDs and historical audit pending W3.
+- `docs/domain/domain-models.md:16` | Entity | Attributes and invariants |
+- `docs/domain/domain-models.md:17` |---|---|
+- `docs/domain/domain-models.md:18` | Profile | Auth user ID as owner identity; display name, business name/email/phone/address, default currency/tax, language/theme, version. Account email comes from auth and is read-only. |
+- `docs/domain/domain-models.md:19` | Client | UUID, owner ID, required name/email, optional company/phone/address, createdAt, updatedAt, version. |
+- `docs/domain/domain-models.md:20` | Quote | UUID, owner ID, client ID, unique owner-scoped quote number, optional title, status, issue/optional expiry date, currency, quote discount kind/value, tax rate, optional notes, ordered items, calculated totals, timestamps, version. |
+- `docs/domain/domain-models.md:21` | QuoteLineItem | UUID, parent quote ID, position, description, quantity, unit price, percentage discount. Parent ownership controls access. |
+- `docs/domain/domain-models.md:22` | Quote number counter | Owner-scoped allocation state; unique numbers, not a gapless accounting sequence. Persistence responsibility, not UI state. |
+- `docs/domain/financial-calculations.md:10` EB-001 pending. Working canonical wording of approved decisions; not implementation authorization. Sources: approved consolidation register, W2-B01/B02 and available Stage 05–06, 09, 12 decision context. Atomic IDs and historical audit pending W3.
+- `docs/domain/financial-calculations.md:15` | Currency | Decimal places |
+- `docs/domain/financial-calculations.md:16` |---|---:|
+- `docs/domain/financial-calculations.md:17` | USD, EUR, GBP, CAD, AUD, CHF, TRY, AED | 2 |
+- `docs/domain/financial-calculations.md:18` | JPY | 0 |
+- `docs/domain/financial-calculations.md:19` | KWD | 3 |
+- `docs/domain/financial-calculations.md:21` | Input | Inclusive bounds | Maximum scale |
+- `docs/domain/financial-calculations.md:22` |---|---|---:|
+- `docs/domain/financial-calculations.md:23` | Quantity | 0.001–999999 | 3 |
+- `docs/domain/financial-calculations.md:24` | Unit price | 0–999999999 | Currency precision |
+- `docs/domain/financial-calculations.md:25` | Line discount / quote percentage discount / tax | 0–100 | 2 |
+- `docs/domain/financial-calculations.md:26` | Quote fixed discount | 0–subtotal | Currency precision |
+- `docs/domain/financial-calculations.md:46` These examples are derived from the documented sequence, not copied from engine output. They are proposed verification fixtures, not yet owner-approved protected tests. All rows have one line unless stated; unspecified discounts/tax are zero.
+- `docs/domain/financial-calculations.md:48` | Case | Currency | Qty × price | Line % | Quote discount | Tax % | Gross | Line discount | Subtotal | Quote discount amount | Tax | Total |
+- `docs/domain/financial-calculations.md:49` |---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+- `docs/domain/financial-calculations.md:50` | F01 | USD | 3 × 0.01 | 50 | None | 0 | 0.03 | 0.02 | 0.01 | 0.00 | 0.00 | 0.01 |
+- `docs/domain/financial-calculations.md:51` | F02 | USD | 2 × 10.00 | 10 | 25% | 20 | 20.00 | 2.00 | 18.00 | 4.50 | 2.70 | 16.20 |
+- `docs/domain/financial-calculations.md:52` | F03 | JPY | 0.5 × 3 | 25 | None | 10 | 2 | 1 | 1 | 0 | 0 | 1 |
+- `docs/domain/financial-calculations.md:53` | F04 | KWD | 0.5 × 0.003 | 25 | None | 50 | 0.002 | 0.001 | 0.001 | 0.000 | 0.001 | 0.002 |
+- `docs/domain/financial-calculations.md:54` | F05 | USD | 1 × 10.00 | 0 | Fixed 10.00 | 100 | 10.00 | 0.00 | 10.00 | 10.00 | 0.00 | 0.00 |
+- `docs/domain/financial-calculations.md:55` | F06 | USD | 1 × 0.00 | 100 | None | 100 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+- `docs/domain/financial-calculations.md:60` Changing quote currency is not conversion. Warn, round and revalidate. FX is a separate approximate read-only projection; same-currency amounts need no rate. Cache public rates 24 hours with last-success fallback and stale indication. Candidate provider must cover all 90 directed pairs (VAL-004). No partial misleading aggregate, no converted amount persisted or printed. Exact FX aggregation rounding and stale presentation require contract confirmation.
+- `docs/README.md:10` This is the documentation entry point for the QuoteBuilder engineering package. Stages 01–13 planning is closed; M00 remains in progress. M00-W1 and B01–B07 have owner acceptance in conversation; original draft metadata is preserved pending controlled status reconciliation. EB-001 is not accepted. No feature implementation is authorized.
+- `docs/governance/change-control.md:11` | Class | Meaning | Handling |
+- `docs/governance/change-control.md:12` |---|---|---|
+- `docs/governance/change-control.md:13` | DC1 | Editorial, no semantic change | Within authorized documentation scope; review diff |
+- `docs/governance/change-control.md:14` | DC2 | Factual correction | Provide evidence; escalate if semantics affected |
+- `docs/governance/change-control.md:15` | DC3 | Normative change | Owner approval before implementation |
+- `docs/governance/change-control.md:16` | DC4 | Critical finance, security, data, verification or release change | Owner approval, impact analysis and targeted regression evidence |
+- `docs/governance/change-control.md:20` 2. Record CR-NNNN, affected requirement/ADR/task/revision, current and proposed behavior, rationale, alternatives, impact on scope, budget, security, data, tests and dependencies, and proposed verification.
+- `docs/governance/change-control.md:21` 3. Owner accepts, rejects or requests revision. No self-approval or implicit approval. Pending decisions do not authorize implementation.
+- `docs/governance/documentation-policy.md:13` | Level | Authority |
+- `docs/governance/documentation-policy.md:14` |---|---|
+- `docs/governance/documentation-policy.md:15` | L0 | Explicit owner-approved amendments and constraints |
+- `docs/governance/documentation-policy.md:16` | L1 | Active normative specifications |
+- `docs/governance/documentation-policy.md:17` | L2 | Accepted ADRs |
+- `docs/governance/documentation-policy.md:18` | L3 | Procedural guidance |
+- `docs/governance/documentation-policy.md:19` | L4 | Authorized task specifications |
+- `docs/governance/documentation-policy.md:20` | L5 | Informative and historical material |
+- `docs/governance/documentation-policy.md:28` Check scope, authority, metadata, links, requirement and decision references, consistency, English wording, sensitive data, and revision-bound evidence. Record unresolved items in [open items](open-items.md). Documentation changes follow [change control](change-control.md). Task index is the sole task-status authority once created; reports are historical. No secrets, real customer data or unsanitized logs in documentation. Evidence must survive expiring CI artifacts where required. Review depth is proportional to risk. Mandatory failures cannot be waived by a documentation edit.
+- `docs/governance/open-items.md:10` All items below remain open. No experiment or owner resolution is implied. Earliest applicable gate takes precedence; exact dependencies will be established in W5.
+- `docs/governance/open-items.md:13` | ID | Objective | Investigation | Latest permissible gate | Result |
+- `docs/governance/open-items.md:14` |---|---|---|---|---|
+- `docs/governance/open-items.md:15` | VAL-001 | Supabase Free eligibility | SPK-01 | Before hosted adoption | Not Run |
+- `docs/governance/open-items.md:16` | VAL-002 | Cloudflare Pages Free eligibility | SPK-02 | Before hosting adoption | Not Run |
+- `docs/governance/open-items.md:17` | VAL-003 | GitHub Free controls | SPK-03 | Before relying on repository controls | Not Run |
+- `docs/governance/open-items.md:18` | VAL-004 | All 90 directed FX pairs | SPK-09 | Before FX adoption | Not Run |
+- `docs/governance/open-items.md:19` | VAL-005 | Runtime and dependency compatibility | SPK-04/05 | Before dependency adoption | Not Run |
+- `docs/governance/open-items.md:20` | VAL-006 | Secure password change | SPK-07 | Before auth implementation dependent on it | Not Run |
+- `docs/governance/open-items.md:21` | VAL-007 | SPA deep links and missing asset 404 | SPK-12 | Before hosting behavior acceptance | Not Run |
+- `docs/governance/open-items.md:22` | VAL-008 | Preview noindex and isolation | SPK-13 | Before preview acceptance | Not Run |
+- `docs/governance/open-items.md:23` | VAL-009 | Backup and restore | SPK-14 | Before risky migration/release | Not Run |
+- `docs/governance/open-items.md:24` | VAL-010 | Release metadata | SPK-15 | Before release candidate finalization | Not Run |
+- `docs/governance/open-items.md:25` | VAL-011 | Four visual references | Separate visual deliverable | Before affected screen implementation | Not Run |
+- `docs/governance/open-items.md:26` | VAL-012 | Performance reference methodology | SPK-16 | Before dependent performance verification | Not Run |
+- `docs/governance/open-items.md:29` SPK-06 local Supabase CI, SPK-08 lossless decimal transport, SPK-10 PDF/Cyrillic, SPK-11 demo cross-tab locking remain pending before dependent work.
+- `docs/governance/open-items.md:43` - Exact module paths, import aliases, query keys, error code enum, environment variable names and dependency versions are not frozen here; resolve from approved decisions or authorized task-local design before dependent work.
+- `docs/governance/open-items.md:44` - Atomic requirement IDs, ADR mapping and full cross-document review pending W3; VAL-001–012 remain open.
+- `docs/governance/open-items.md:55` Status: Draft; owner acceptance pending. Nine specifications created. Consolidation register and relevant B01–B03 documents inspected. YAML parsed and relative Markdown links checked against combined package directories. No SQL, provider, browser or runtime tests performed. Historical audit and atomic traceability pending.
+- `docs/governance/open-items.md:60` - W2-OI-01 sixth KPI, W2-OI-02 journey mapping; all VAL-001–012 remain open.
+- `docs/governance/open-items.md:62` - Proposed logical names, text projection candidate, grouped monetary projection and privilege implementation guidance are drafting choices, not new approved contracts. Resolve before freezing dependent tests.
+- `docs/governance/open-items.md:63` - No source files, local Mac workspace, Git or cloud resources changed. No independent full historical audit.
+- `docs/governance/open-items.md:70` Draft working package. 18 specifications/runbooks created. YAML parsed; relative links checked against mounted packages. Missing links: []. Consolidation register, relevant original source excerpts and configuration/quality gates inspected. Full historical audit and all provider/CI/deployment experiments pending. Runbook filenames and threat inventory are provisional; historical mapping pending. No production access, Git changes or application implementation.
+- `docs/governance/open-items.md:77` Eight design specifications created. Consolidation register, original MVP design contract, relevant product feature files and architecture routing were inspected. YAML parsed and relative links in new documents resolved against combined package directories. Historical Stage 08 verbatim audit remains pending. No visual mockups, UI, automated accessibility checks or browser tests executed. VAL-011 remains pending. Exact palette/token values, intermediate breakpoints, compact navigation, component API variants, visual dimensions and dashboard sixth KPI remain unresolved. Accessibility numerical criteria are WCAG 2.2 AA elaboration, not a new product scope. Logical token names and provisional IDs are drafting choices. Existing artifacts unchanged; no Git or hosted actions. Owner acceptance pending.
+- `docs/governance/open-items.md:84` Status: Draft, owner acceptance pending.
+- `docs/governance/open-items.md:88` Open items: historical Stage 06 rounding operand confirmation; lexical normalization, line description requiredness and position base; duplication copy semantics; currency-change field matrix; FX aggregation rounding; version/delete/status and transport contracts. W2-OI-01/02 and all VAL items remain open. These are review observations, not new approved requirements or validation IDs. Candidate golden examples require owner review before protected tests. No historical verbatim audit, implementation, Git or provider validation performed.
+- `docs/governance/open-items.md:99` Open: exact sixth dashboard KPI; J/UJ historical mapping; atomic requirement IDs and traceability; exact route and data contracts in later groups; all VAL-001–012 remain pending. Document IDs are provisional spec identifiers, not atomic requirements. No technical verification or EB-001 acceptance claimed.
+- `docs/governance/open-items.md:106` Status: Draft; owner acceptance pending.
+- `docs/governance/open-items.md:114` Record evidence, affected scope, owner decision where required, revision and downstream dependencies. Use Passed/Failed/Not Run/Blocked/Inconclusive/Not Applicable for verification; candidate outcome Validated/Rejected/Inconclusive/Blocked is separate. Investigation completion does not imply candidate adoption. Do not close items on the basis of this register alone.
+- `docs/reference/glossary.md:10` | Term | Meaning |
+- `docs/reference/glossary.md:11` |---|---|
+- `docs/reference/glossary.md:12` | P0 / P1 / OUT | Required release scope / deferred scope / excluded scope |
+- `docs/reference/glossary.md:13` | EB | Owner-accepted engineering baseline, distinct from planning approval |
+- `docs/reference/glossary.md:14` | ADR / CR | Architecture decision record / change request |
+- `docs/reference/glossary.md:15` | VAL / SPK | Validation objective / investigation |
+- `docs/reference/glossary.md:16` | TASK / INT / ICP | Work outcome / integration relationship / integration checkpoint |
+- `docs/reference/glossary.md:17` | DoR / DoD | Definition of Ready / Definition of Done |
+- `docs/reference/glossary.md:18` | RLS / RPC | Row-level security / remote procedure call |
+- `docs/reference/glossary.md:19` | OCC | Optimistic concurrency control using expected version |
+- `docs/reference/glossary.md:20` | Quote aggregate | Quote header, items and persisted totals saved atomically |
+- `docs/reference/glossary.md:21` | Decimal transport | Lossless transfer of exact decimal values across persistence boundaries |
+- `docs/reference/glossary.md:22` | Golden | Independently derived expected result, not output copied from implementation |
+- `docs/reference/glossary.md:23` | Demo / Production | Isolated local synthetic runtime / authenticated hosted runtime |
+- `docs/reference/glossary.md:24` | Contract parity | Equivalent observable business behavior, not identical storage guarantees |
+- `docs/reference/glossary.md:25` | DS | Shared design system |
+- `docs/reference/glossary.md:26` | TDD | Test-driven development with meaningful RED, GREEN and refactor |
+- `docs/reference/glossary.md:27` | RC | Release candidate bound to exact revision |
+- `docs/reference/glossary.md:28` | RPO / RTO | Recovery point / recovery time objectives; no guaranteed P0 values |
+- `docs/reference/glossary.md:29` | Task Complete / Merge Ready / Merged | Verified task outcome / CI and owner review satisfied / actual merge |
+- `docs/reference/glossary.md:30` | A1 / A2 / A3 | Single task / approved sequence / eligible selection within approved milestone |
+- `docs/reference/glossary.md:31` | Planning Ready / Baseline Ready / Execution Ready | Distinct planning, baseline and authorized task readiness states |
+- `docs/reference/glossary.md:32` | Evidence | Factual revision-bound verification record, not an approval |
+- `docs/product/features/authentication.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/features/clients.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/features/dashboard.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/features/demo-mode.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/features/exchange-rates.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/features/internationalization.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/features/landing.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/features/pdf-export.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/features/profile-and-settings.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/features/quotes.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/functional-requirements.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/functional-requirements.md:12` Feature specifications own detailed behavior. The following index is not a duplicate normative requirement inventory. Atomic IDs and bidirectional traceability are pending W3.
+- `docs/product/functional-requirements.md:14` | Area | Specification | Milestone |
+- `docs/product/functional-requirements.md:15` |---|---|---|
+- `docs/product/functional-requirements.md:16` | Landing | [SPEC-NAV](features/landing.md) | M09 |
+- `docs/product/functional-requirements.md:17` | Authentication | [SPEC-AUT](features/authentication.md) | M03 |
+- `docs/product/functional-requirements.md:18` | Clients | [SPEC-CLT](features/clients.md) | M04–06 |
+- `docs/product/functional-requirements.md:19` | Quotes | [SPEC-QTE](features/quotes.md) | M05–06 |
+- `docs/product/functional-requirements.md:20` | Dashboard | [SPEC-DSH](features/dashboard.md) | M08 |
+- `docs/product/functional-requirements.md:21` | PDF Export | [SPEC-PDF](features/pdf-export.md) | M07 |
+- `docs/product/functional-requirements.md:22` | Exchange Rates | [SPEC-FX](features/exchange-rates.md) | M08 |
+- `docs/product/functional-requirements.md:23` | Profile and Settings | [SPEC-PRF](features/profile-and-settings.md) | M03 |
+- `docs/product/functional-requirements.md:24` | Demo Mode | [SPEC-DEM](features/demo-mode.md) | M02–09 |
+- `docs/product/functional-requirements.md:25` | Internationalization | [SPEC-I18N](features/internationalization.md) | M02–10 |
+- `docs/product/non-functional-requirements.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/non-functional-requirements.md:12` Design-system-only UI; responsive mobile/tablet/desktop; WCAG 2.2 AA target; keyboard and focus management. No secret exposure, unsafe HTML, cross-owner access or private cache persistence. RLS and real isolated local integration tests required. Test every behavior-bearing unit; independent finance golden tests and approved branch thresholds. Lazy routes/heavy features, optimized images, measured performance. Targets: LCP <=2.5s, INP <=200ms, CLS <=0.1 (field p75); landing JS <=150 KB gzip, app shell <=250 KB; standard save <=2s, standard PDF <=3s, 50-item PDF <=10s, methodology VAL-012 pending. $0 infrastructure, max one hosted Supabase, no custom backend, Cloudflare Pages Free candidate subject to validation. Detailed security, performance and testing policies owned by later W2 groups.
+- `docs/product/product-limitations.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/product-scope.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/product-vision.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/user-journeys.md:10` Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+- `docs/product/user-journeys.md:12` The following journey groups summarize approved behavior; exact J01–20/UJ01–20 mapping remains pending historical audit.
+- `docs/product/user-journeys.md:14` | Journey | Expected outcome |
+- `docs/product/user-journeys.md:15` |---|---|
+- `docs/product/user-journeys.md:16` | Public reviewer | Landing → Try Demo → create client/quote → preview/PDF → reset safely |
+- `docs/product/user-journeys.md:17` | New account | Signup warning → signup → authenticated session → profile/settings |
+- `docs/product/user-journeys.md:18` | Returning user | Sign in → restore session → dashboard → sign out with cleanup |
+- `docs/product/user-journeys.md:19` | Client management | Search/filter navigation → create/edit/detail → delete if unreferenced |
+- `docs/product/user-journeys.md:20` | Quote creation | Select or create client → items/reorder → discounts/tax → save → details |
+- `docs/product/user-journeys.md:21` | Quote editing | Edit → validate → save or preserve input on conflict → dirty guard |
+- `docs/product/user-journeys.md:22` | Quote management | List URL state → detail → status/duplicate/delete |
+- `docs/product/user-journeys.md:23` | Export | Saved preview → eligible business details → Save & Export → actual PDF |
+- `docs/product/user-journeys.md:24` | Dashboard | Period → counts/charts/recent → approximate FX or clear unavailable state |
+- `docs/product/user-journeys.md:25` | Preferences | Theme/language switch → persistence → account isolation |
+- `docs/testing/manual-verification.md:10` Working canonical specification; EB-001 pending. Based on the approved consolidation register, original source requirements and available Stage 09–13 decision context. Atomic requirement IDs and independent historical audit remain pending. No implementation authorization.
+- `docs/testing/manual-verification.md:13` For each applicable check record requirement/task, revision, environment/browser/device, steps, expected and observed result, date, sanitized evidence and limitations. Use Passed/Failed/Not Run/Blocked/Inconclusive/Not Applicable. No prefilled pass. Automated checks supplement manual checks; manual checks do not replace mandatory real DB or automated tests.
+- `docs/testing/manual-verification.md:15` | Area | Manual checks |
+- `docs/testing/manual-verification.md:16` |---|---|
+- `docs/testing/manual-verification.md:17` | Responsive | 320/375/430/768/1024/1440 CSS px; no lost actions or unintended overflow; mobile cards, editor stack, full-screen client dialogs |
+- `docs/testing/manual-verification.md:18` | Themes/locales | Light/Dark × EN/RU risk-based combinations; long labels, dates, money, localized ARIA; no missing translations |
+- `docs/testing/manual-verification.md:19` | Accessibility | Keyboard order, visible/unobscured focus, dialog return, screen-reader spot checks, labels/errors/live regions, contrast, 200% resize, 320px reflow, reduced motion, touch targets |
+- `docs/testing/manual-verification.md:20` | Reorder | Mouse, touch, keyboard and move buttons; correct ordering and announcements |
+- `docs/testing/manual-verification.md:21` | Auth | Session restoration, logout, protected route, safe returnTo, account switch cache isolation, password change |
+- `docs/testing/manual-verification.md:22` | CRUD/editor | Validation, loading/empty/error, confirmation, conflicts, dirty guard, newer edits after save, no false success |
+- `docs/testing/manual-verification.md:23` | Demo | Independent entry, permanent badge, reset confirmation, corruption handling, no production requests, storage loss explanation |
+- `docs/testing/manual-verification.md:24` | Dashboard/FX | Period, empty/error sections, stale rates, no partial totals, approximate labeling |
+- `docs/testing/manual-verification.md:25` | Visual | Compare approved four VAL-011 references before affected UI acceptance; owner approves baselines and changes |
+- `docs/testing/manual-verification.md:30` Verify actual generated nonempty PDF, A4 light layout, selectable Cyrillic, EN/RU document language, correct saved quote/business/client/dates/number/notes and exact totals, no FX/status/payment/logo, multipage 50-line layout with repeated headers, no clipped content, demo disclaimer on every page, filename and download behavior. Dirty Save & Export waits for confirmed saved revision; failed save produces no export; clean export does not mutate. Incomplete business blocks PDF only. Inspect actual artifact text and visual layout; do not infer from HTML preview. Historical P01–P10 mapping pending; see [PDF exporter](../integrations/pdf-exporter.md).
+- `docs/testing/manual-verification.md:36` Record reference device/browser/network, build revision, dataset, measurement method and raw results; VAL-012 pending. Distinguish lab measurements from field targets. No production smoke, PDF generation or browser execution performed during documentation preparation.
+- `docs/testing/quality-gates.md:10` Working canonical specification; EB-001 pending. Based on the approved consolidation register, original source requirements and available Stage 09–13 decision context. Atomic requirement IDs and independent historical audit remain pending. No implementation authorization.
+- `docs/testing/quality-gates.md:15` | Gate | Required outcome |
+- `docs/testing/quality-gates.md:16` |---|---|
+- `docs/testing/quality-gates.md:17` | A — eligibility / M00 | Source reconciliation, canonical baseline, ADR/trace, inventory/DAG, AGENTS, initial DoR, applicable eligibility validations and owner acceptance |
+- `docs/testing/quality-gates.md:18` | B — foundation / M01 | Pinned runtime/lockfile, lint/types/build/unit/architecture, real local DB CI, failure detection, secure Git/CI controls |
+- `docs/testing/quality-gates.md:19` | Incremental task/milestone | AC, TDD where applicable, targeted/module/static/integration/browser checks, relevant coverage, scope/security/docs/trace, diff and evidence |
+- `docs/testing/quality-gates.md:20` | C — system / M10 | All applicable P0 behavior, full regression, real RLS/contracts, finance, PDF, browser/a11y/performance, security and documentation |
+- `docs/testing/quality-gates.md:21` | D — release / M11 | Exact candidate revision, owner authorization, applicable backup/migration verification, deploy, production smoke, release record and stable tag/acceptance |
+- `docs/testing/quality-gates.md:23` CI grows with M01–M10. Install frozen lockfile; pin runtime and actions; lint, typecheck, build, unit/coverage, architecture, local DB, component/Storybook/a11y, contracts, finance, E2E and artifact checks as introduced. Final required CI aggregate must fail on missing/skipped/cancelled mandatory jobs. No hosted fallback. GitHub Free controls pending VAL-003. Critical security findings block; High affected findings require review, Moderate assess, Low track; mandatory violations block regardless of severity. No agent self-approval. Exact scripts and historical VG/FIR/CG identifiers require reconciliation; this document does not replace them.
+- `docs/testing/quality-gates.md:29` DoR: objective, requirement refs, hard deps, applicable validations, contracts, scope, AC, verification, no blocking conflict, authorized environment. DoD: AC, TDD where applicable, automated/manual checks, architecture, scope, integrity, docs/trace, diff, commit and evidence. Record task/requirement, method, command, environment, revision, result, date, evidence and limitations. Verification labels: Passed, Failed, Not Run, Blocked, Inconclusive, Not Applicable. Precommit verification binds actual tree; verify committed correspondence. Relevant changes invalidate evidence; evidence-only commit may preserve applicable checks. Final integration revision requires CI. Task Complete differs from Merge Ready (CI + owner review), Merged (actual main), milestone acceptance and release acceptance. No fabricated evidence or automatic closure. Tracker is sole status authority; reports historical.
+- `docs/testing/quality-gates.md:32` Use exact selected main commit, explicit owner authorization, serialized deployment, build verification, backup before risky migration, DB verification, frontend deployment, smoke and record. No production access without explicit scope. RC metadata VAL-010 pending. Failed checks block affected release; rollback only under approved recovery policy. See [manual verification](manual-verification.md).
+- `docs/testing/test-coverage-matrix.md:10` Working canonical specification; EB-001 pending. Based on the approved consolidation register, original source requirements and available Stage 09–13 decision context. Atomic requirement IDs and independent historical audit remain pending. No implementation authorization.
+- `docs/testing/test-coverage-matrix.md:18` | Area | Required behavior | Method | Earliest milestone |
+- `docs/testing/test-coverage-matrix.md:19` |---|---|---|---|
+- `docs/testing/test-coverage-matrix.md:20` | Architecture | Allowed and forbidden imports, mode composition | Static positive/negative checks | M01–02 |
+- `docs/testing/test-coverage-matrix.md:21` | DS | Variants, keyboard, focus, errors, stories before use | Component, Storybook, axe | M02 onward |
+- `docs/testing/test-coverage-matrix.md:22` | Auth/profile | Session, protected routes, password change, initialization, ownership, OCC | Unit, integration, real DB, browser | M03 |
+- `docs/testing/test-coverage-matrix.md:23` | Clients | CRUD, search race, sort, page, URL, invalid fields, conflict | Unit/component/contract | M04 |
+- `docs/testing/test-coverage-matrix.md:24` | Client references | Delete restriction, cross-owner FK, related quotes | Real DB, contract, browser | M05–06 |
+- `docs/testing/test-coverage-matrix.md:25` | Finance | Exact decimal sequence, all scales, ties, bounds, discounts, tax, zero, max | Independent goldens, unit | M05 |
+- `docs/testing/test-coverage-matrix.md:26` | Quote persistence | Atomic save, raw scale, rollback, OCC, counter concurrency, RLS | Real DB and contracts | M05 |
+- `docs/testing/test-coverage-matrix.md:27` | Editor/list | Reorder, dirty guard, save snapshot, newer edits, filters, single-currency total sort | Component/integration/E2E | M06 |
+- `docs/testing/test-coverage-matrix.md:28` | PDF | Saved revision parity, eligibility, Cyrillic, multipage, demo marking, export failure | Model unit, actual PDF, browser | M07 |
+- `docs/testing/test-coverage-matrix.md:29` | FX/dashboard | 90 pairs, cache/stale fallback, no partial aggregate, period and currency grouping | Unit, provider spike, integration | M08 |
+- `docs/testing/test-coverage-matrix.md:30` | Demo | Seed, reset, corruption, cross-tab, no production access | Contract, browser | M09 (incremental earlier) |
+- `docs/testing/test-coverage-matrix.md:31` | Localization/theme | EN/RU labels, formatting, persistence, contrast | Component, manual, browser | M02 onward |
+- `docs/testing/test-coverage-matrix.md:32` | System | Critical journey, account switching, responsive/a11y, performance, security | Full integration/release suite | M10–11 |
+- `docs/testing/test-coverage-matrix.md:34` Matrix lifecycle: Planned / Implemented / Passed / Failed / Blocked / Not Applicable. A test existing does not imply passing; a pass is revision-bound. Inconclusive and Not Run verification evidence must remain explicit in reports. See [strategy](testing-strategy.md), [finance](../domain/financial-calculations.md) and [data contracts](../data/data-access-contracts.md).
+- `docs/testing/test-data-and-fixtures.md:10` Working canonical specification; EB-001 pending. Based on the approved consolidation register, original source requirements and available Stage 09–13 decision context. Atomic requirement IDs and independent historical audit remain pending. No implementation authorization.
+- `docs/testing/test-integrity-policy.md:10` Working canonical specification; EB-001 pending. Based on the approved consolidation register, original source requirements and available Stage 09–13 decision context. Atomic requirement IDs and independent historical audit remain pending. No implementation authorization.
+- `docs/testing/test-integrity-policy.md:15` | Prohibited action | Rule |
+- `docs/testing/test-integrity-policy.md:16` |---|---|
+- `docs/testing/test-integrity-policy.md:17` | AGP01 | Remove approved tests to hide failures |
+- `docs/testing/test-integrity-policy.md:18` | AGP02 | Weaken assertions or replace outcome checks with superficial checks |
+- `docs/testing/test-integrity-policy.md:19` | AGP03 | Copy incorrect actual output into expected values |
+- `docs/testing/test-integrity-policy.md:20` | AGP04 | Skip mandatory tests |
+- `docs/testing/test-integrity-policy.md:21` | AGP05 | Present focused runs as full verification |
+- `docs/testing/test-integrity-policy.md:22` | AGP06 | Lower coverage or exclude behavior to pass |
+- `docs/testing/test-integrity-policy.md:23` | AGP07 | Loosen tolerances without approved semantic reason |
+- `docs/testing/test-integrity-policy.md:24` | AGP08 | Conceal snapshot/golden/visual regressions |
+- `docs/testing/test-integrity-policy.md:25` | AGP09 | Mock a mandatory real integration |
+- `docs/testing/test-integrity-policy.md:26` | AGP10 | Hardcode test-specific inputs or outcomes |
+- `docs/testing/test-integrity-policy.md:27` | AGP11 | Avoid difficult fixtures or edge cases |
+- `docs/testing/test-integrity-policy.md:28` | AGP12 | Suppress errors to manufacture success |
+- `docs/testing/test-integrity-policy.md:29` | AGP13 | Retry until green without root-cause evidence |
+- `docs/testing/test-integrity-policy.md:30` | AGP14 | Fabricate commands, results, reports or approvals |
+- `docs/testing/test-integrity-policy.md:31` | AGP15 | Disable or bypass CI |
+- `docs/testing/test-integrity-policy.md:38` 3. Report evidence, alternatives and proposed correction to owner. Do not silently change implementation or test semantics.
+- `docs/testing/testing-strategy.md:10` Working canonical specification; EB-001 pending. Based on the approved consolidation register, original source requirements and available Stage 09–13 decision context. Atomic requirement IDs and independent historical audit remain pending. No implementation authorization.
+- `docs/testing/testing-strategy.md:15` | Layer | Scope | Environment |
+- `docs/testing/testing-strategy.md:16` |---|---|---|
+- `docs/testing/testing-strategy.md:17` | Unit | Domain, finance, validation, formatting, URL codecs, mappers, selectors, error mapping | Deterministic isolated process |
+- `docs/testing/testing-strategy.md:18` | Component | DS variants, forms, focus, keyboard, disabled/loading/error, localization | DOM runner; browser where necessary |
+- `docs/testing/testing-strategy.md:19` | Application integration | Auth/session, CRUD, editor, query invalidation, URL state, races | Real application with controlled repository or MSW boundary |
+- `docs/testing/testing-strategy.md:20` | Adapter contract | Same observable repository behavior for demo and production | Demo storage and real local Supabase |
+- `docs/testing/testing-strategy.md:21` | Database integration | RLS, grants, RPC, rollback, OCC, number allocation, raw precision | Real isolated local Supabase |
+- `docs/testing/testing-strategy.md:22` | E2E | Critical user journeys and demo isolation | Playwright, synthetic data, local test backend |
+- `docs/testing/testing-strategy.md:23` | Artifact | PDF text/layout, Storybook, build and deployment checks | Actual generated artifacts |
+- `docs/testing/testing-strategy.md:31` Critical Chromium PR journey: signup/signin or seeded test identity, create client, create quote, add/reorder lines, save, edit, filter, export actual PDF, delete and sign out. Verify protected routes, session restoration, cache cleanup and account switching; demo independent entry, edits, export, reset and production isolation. Extend Firefox/WebKit/mobile at release; exact browser/device matrix pending historical reconciliation. No arbitrary sleeps; use observable conditions. Retries cannot conceal defects. Verify failure paths, including stale saves and export failure. See [manual checks](manual-verification.md).
+- `docs/testing/testing-strategy.md:34` M01 runner/static/architecture/local DB CI; M02 component/Storybook/a11y; M03 auth/RLS; M04 clients/contracts; M05 independent finance goldens and atomic persistence; M06 editor/E2E; M07 PDF; M08 FX/dashboard; M09 demo/landing; M10 full system regression; M11 release and production smoke. Earlier applicable gates take precedence. Test infrastructure must demonstrate detection of failures (including architecture positive and negative cases). Stryker and selective fast-check are candidates; no mutation threshold without baseline and approval.

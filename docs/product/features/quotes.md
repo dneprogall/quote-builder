@@ -1,0 +1,12 @@
+---
+id: SPEC-QTE
+title: Quotes
+type: specification
+status: Draft
+scope: QuoteBuilder P0
+---
+# Quotes
+
+Baseline: EB-001 pending. Source: approved consolidation register and Stages 01–13. Requirements are proposed canonical wording of approved decisions; no implementation or verification is claimed.
+
+Owner-scoped quotes MUST support list/details/create/edit/duplicate/delete and explicit status changes: Draft, Sent, Accepted, Rejected, Paid. No email delivery. Number is editable, max 50, unique per owner ignoring case. Automatic numbering starts at QT-0001 and skips occupied values under [CR-0019](../../governance/CR-0019.md); title optional max 150; client required; editable issue date defaults once to the device-local date when the draft opens under [CR-0022](../../governance/CR-0022.md); optional expiry >= issue; currency defaults to profile; notes max 2000; 1–50 items. Items have stable IDs, consecutive positions starting at 1, a required nonblank description of at most 500 characters on save, quantity, price and percentage discount. Empty descriptions are allowed while editing ([item rules](../../domain/business-rules.md)). Reorder via mouse/touch/keyboard and move controls. Quote discount None/Percentage/Fixed; tax defaults to profile. Totals update immediately using shared exact financial rules. Save MUST be atomic with optimistic concurrency; preserve newer edits and dirty state on conflict/failure. Guard unsaved navigation/unload. Duplicate creates a new Draft with a new ID and number, the local date at duplication start as issue date and no expiry. Retain the saved client, title, notes, ordered line values and pricing as specified in [CR-0003](../../governance/CR-0003.md). Search the number, title or linked client's current name for a literal case-insensitive substring with 300 ms debounce under [CR-0021](../../governance/CR-0021.md). Apply status/client/currency filters, sort by number/current client name/issue/created/total (total only for single currency), default to newest created first, show 20 per page and restore [list URL state](../../governance/CR-0008.md) subject to [tab-local search recovery](../../governance/CR-0015.md). Compare digit runs in quote numbers numerically and use the shared [text ordering](../../governance/CR-0023.md) before pagination. Confirm destructive actions. Bind status changes and deletion to the displayed revision under [CR-0012](../../governance/CR-0012.md). Require a fresh action after conflict. Archive excluded.

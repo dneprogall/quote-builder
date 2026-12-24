@@ -1,0 +1,9 @@
+# Imported specifications and evidence preserve their original formatting.
+docs/
+*.md
+PACKAGE-MANIFEST.json
+pnpm-lock.yaml
+dist/
+coverage/
+playwright-report/
+test-results/
